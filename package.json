@@ -1,0 +1,7 @@
+{
+  "name": "sogo-yomi",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

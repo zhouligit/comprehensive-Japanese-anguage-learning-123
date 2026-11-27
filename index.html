@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>综合日语 · 第一册</title>
+  <link rel="icon" href="favicon.png?v=1" type="image/png" sizes="128x128">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css?v=10">
+</head>
+<body>
+  <header class="top">
+    <button type="button" class="brand" data-act="back" aria-label="回到目录">
+      <div class="seal">综</div>
+      <div>
+        <h1>综合日语</h1>
+        <p>第一册 · 第三版</p>
+      </div>
+    </button>
+    <button type="button" id="back" hidden>目录</button>
+    <a class="nav-link" href="vocab.html">单词分册</a>
+    <label class="voice">语音
+      <select id="voice" aria-label="日语语音"></select>
+    </label>
+  </header>
+  <p id="voicehint" class="hint" hidden>没有找到日语语音。macOS 打开「系统设置 → 辅助功能 → 朗读内容 → 系统语音 → 管理语音」，加上日语 Kyoko，然后刷新这页。</p>
+  <p id="notice" class="notice" hidden></p>
+  <div id="app"></div>
+  <script src="js/player.js"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>

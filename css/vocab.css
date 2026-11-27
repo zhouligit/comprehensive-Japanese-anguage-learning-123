@@ -1,0 +1,11 @@
+.word-row.is-fresh { background: #f3e2a0; border-radius: 8px; }
+.word-row.is-sub .word-jp { padding-left: 1.1rem; font-weight: 500; }
+.word-row.is-sub .word-kana { padding-left: 1.1rem; }
+.group-name {
+  margin: 1.4rem 0 0.4rem;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+.unit-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.hit { outline: 2px solid var(--accent); border-radius: 8px; }
+.cast-kicker { letter-spacing: 0.04em; }
