@@ -184,17 +184,29 @@
     <p class="foot">复制一行得到假名。缩进的是这个词里拆出来的部分。黄底是书上标成新增的词。和书上不一致时以书为准。</p>`;
   }
 
+  function holdRail(scrollTop) {
+    const rail = document.querySelector(".rail");
+    const button = rail && rail.querySelector(".sec.on");
+    if (!rail || !button) return;
+    if (scrollTop != null) rail.scrollTop = scrollTop;
+    const top = rail.getBoundingClientRect().top;
+    const bottom = top + rail.clientHeight;
+    const rect = button.getBoundingClientRect();
+    if (rect.top >= top - 1 && rect.bottom <= bottom + 1) return;
+    rail.scrollTop += rect.top - top - (rail.clientHeight - rect.height) / 2;
+  }
+
   function render() {
     const app = document.getElementById("app");
     const viewing = Boolean(current());
+    const kept = document.querySelector(".rail")?.scrollTop ?? null;
     app.innerHTML = viewing
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${renderStudy()}</div></div>`
       : renderToc(false);
     document.body.classList.toggle("studying", viewing);
     const back = document.getElementById("back");
     if (back) back.hidden = !viewing;
-    const currentButton = document.querySelector(".sec.on");
-    if (currentButton) currentButton.scrollIntoView({ block: "nearest" });
+    holdRail(kept);
     bindFind();
     savePrefs();
     const hit = document.querySelector(".study-main .hit");

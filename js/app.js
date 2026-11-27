@@ -306,6 +306,18 @@
     });
   }
 
+  function holdRail(scrollTop) {
+    const rail = document.querySelector(".rail");
+    const button = rail && rail.querySelector(".sec.on");
+    if (!rail || !button) return;
+    if (scrollTop != null) rail.scrollTop = scrollTop;
+    const top = rail.getBoundingClientRect().top;
+    const bottom = top + rail.clientHeight;
+    const rect = button.getBoundingClientRect();
+    if (rect.top >= top - 1 && rect.bottom <= bottom + 1) return;
+    rail.scrollTop += rect.top - top - (rail.clientHeight - rect.height) / 2;
+  }
+
   function render() {
     const app = document.getElementById("app");
     if (!state.course) {
@@ -313,6 +325,7 @@
       return;
     }
     const viewing = state.unitId === "cast" || current();
+    const kept = document.querySelector(".rail")?.scrollTop ?? null;
     app.innerHTML = viewing
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${state.unitId === "cast" ? renderCast() : renderStudy()}</div></div>`
       : renderToc(false);
@@ -320,8 +333,7 @@
     document.body.classList.toggle("zh-off", !state.showZh);
     const back = document.getElementById("back");
     if (back) back.hidden = !viewing;
-    const currentButton = document.querySelector(".sec.on");
-    if (currentButton) currentButton.scrollIntoView({ block: "nearest" });
+    holdRail(kept);
     bindFind();
     savePrefs();
   }
@@ -521,7 +533,7 @@
     fillVoices();
     const res = await fetch("/api/course");
     if (!res.ok) {
-      document.getElementById("app").innerHTML = `<p class="foot">课文还没准备好。在 sogo 目录运行识别之后再刷新。</p>`;
+      document.getElementById("app").innerHTML = `<p class="foot">课文还没准备好。在这个目录运行识别之后再刷新。</p>`;
       return;
     }
     state.course = await res.json();
