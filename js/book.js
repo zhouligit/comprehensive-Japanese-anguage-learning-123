@@ -82,7 +82,10 @@
     if (!list.length) return `<p class="foot">这一节没有对应的原书页。</p>`;
     return `<div class="sheet-pages">${list.map((page, i) => `<figure class="sheet-page">
       <figcaption>第 ${page} 页</figcaption>
-      <img src="/api/sheet?src=book&page=${page}" alt="第${page}页" loading="${i === 0 ? "eager" : "lazy"}">
+      <div class="sheet-frame">
+        <img src="/api/sheet?src=book&page=${page}" alt="第${page}页" loading="${i === 0 ? "eager" : "lazy"}">
+        <div class="sheet-text" data-src="book" data-page="${page}"></div>
+      </div>
     </figure>`).join("")}</div>`;
   }
 
@@ -168,6 +171,28 @@
     syncPeers();
     holdRail(kept);
     bindFind();
+    fillSheetText();
+  }
+
+  function fillSheetText() {
+    document.querySelectorAll(".sheet-text").forEach((layer) => {
+      const img = layer.parentElement.querySelector("img");
+      fetch(`/api/sheet-text?src=${layer.dataset.src}&page=${layer.dataset.page}`)
+        .then((res) => (res.ok ? res.json() : []))
+        .then((lines) => {
+          const paint = () => {
+            if (!layer.isConnected || !Array.isArray(lines)) return;
+            const height = img.getBoundingClientRect().height;
+            layer.innerHTML = lines.map((line) => {
+              const size = Math.max(1, height * (Number(line.h) || 0) / 100 * 0.82);
+              return `<span style="left:${line.l}%;top:${line.t}%;width:${line.w}%;height:${line.h}%;font-size:${size}px">${esc(line.text)}</span>`;
+            }).join("");
+          };
+          if (img.complete && img.naturalHeight) paint();
+          else img.addEventListener("load", paint, { once: true });
+        })
+        .catch(() => {});
+    });
   }
 
   function openUnit(id) {

@@ -346,7 +346,18 @@ body.studying .study-main { overflow: auto; padding: 28px 48px 72px; }
 .sheet-pages { display: flex; flex-direction: column; gap: 28px; align-items: center; }
 .sheet-page { margin: 0; width: min(100%, 920px); }
 .sheet-page figcaption { margin: 0 0 8px; color: var(--soft); font-size: 0.85rem; }
+.sheet-frame { position: relative; }
 .sheet-page img { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.sheet-text { position: absolute; inset: 0; }
+.sheet-text span {
+  position: absolute;
+  overflow: hidden;
+  color: transparent;
+  white-space: pre;
+  line-height: 1;
+  user-select: text;
+}
+.sheet-text span::selection { background: rgba(154, 59, 47, 0.28); color: transparent; }
 body.studying .rail .secs { display: grid; }
 body.studying .rail .sec { justify-content: space-between; text-align: left; border-radius: 10px; }
 
