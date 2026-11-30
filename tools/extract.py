@@ -258,10 +258,23 @@ def peel(text):
 
 
 def speaker_of(text):
-    match = re.match(r"^(.{1,8}?)[：:]\s*(.+)$", text.strip())
-    if not match:
+    """只认括号外的冒号。场景说明里的「7：50」不是人名。玉、土是王的误识。"""
+    raw = text.strip()
+    if re.match(r"^[玉土][：:]", raw):
+        raw = "王" + raw[1:]
+    depth = 0
+    cut = None
+    for index, ch in enumerate(raw):
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)" and depth:
+            depth -= 1
+        elif ch in "：:" and depth == 0:
+            cut = index
+            break
+    if cut is None or cut < 1 or cut > 8:
         return None
-    name, rest = clean(match.group(1)), match.group(2).strip()
+    name, rest = clean(raw[:cut]), raw[cut + 1:].strip()
     if name in NOT_SPEAKER or "。" in name or HAN.search(name) and kana_count(name):
         return None
     if len(name) > 5:
@@ -271,6 +284,32 @@ def speaker_of(text):
     if not re.search(r"[\u4e00-\u9fffA-Za-zぁ-んァ-ン]", name):
         return None
     return name, rest
+
+
+def borrow_notes(ja, zh):
+    """日文行里的中文旁白，用同一行简体识别的括号换掉。假名不动。"""
+    if not ja or not zh:
+        return ja
+    sources = [
+        group for group in bracket_groups(zh)
+        if HAN.search(group[3]) and kana_count(group[3]) <= 1 and chinese_quality(group[3]) >= 2
+    ]
+    targets = [
+        group for group in bracket_groups(ja)
+        if HAN.search(group[3]) and kana_count(group[3]) <= 1
+    ]
+    if not sources or not targets:
+        return ja
+    out = ja
+    for (start, end, opener, inner, close), src in reversed(list(zip(targets, sources))):
+        src_inner = src[3]
+        better = chinese_quality(src_inner) > chinese_quality(inner)
+        same = chinese_quality(src_inner) >= chinese_quality(inner) and src_inner != inner and len(src_inner) + 1 >= len(inner)
+        if not better and not same:
+            continue
+        use_close = close or src[4] or "）"
+        out = out[:start] + opener + src[3] + use_close + out[end + (1 if close else 0):]
+    return out
 
 
 FIELD_RE = re.compile(
@@ -641,6 +680,14 @@ def adopt_zh(ja, row, zh_segs):
     if not zh:
         return ja
     merged = blend(ja, zh)
+    # 整句都是场景说明时，简体识别更可信，哪怕少一两个字。
+    if (
+        ja.strip()[:1] in "（("
+        and merged.strip()[:1] in "（("
+        and merged.strip()[-1:] in "）)"
+        and chinese_quality(merged) + 4 >= chinese_quality(ja)
+    ):
+        return merged
     if kata_count(merged) < kata_count(ja):
         return ja
     if len(HAN.findall(merged)) < len(HAN.findall(ja)):
@@ -681,10 +728,39 @@ def glue_chart(lines):
     return merged
 
 
+def paren_balance(text):
+    return text.count("（") + text.count("(") - text.count("）") - text.count(")")
+
+
+def join_open_parens(lines):
+    """场景说明被换行切开时，接到闭合括号为止，不把下一句对白吞进去。"""
+    merged = []
+    index = 0
+    while index < len(lines):
+        line = dict(lines[index])
+        balance = paren_balance(line["text"])
+        nxt = index + 1
+        while balance > 0 and nxt < len(lines):
+            piece = lines[nxt]["text"].strip()
+            if role(piece, lines[nxt]["x"], lines[nxt]["h"]):
+                break
+            if speaker_of(piece):
+                break
+            line["text"] += piece
+            balance += paren_balance(piece)
+            nxt += 1
+        merged.append(line)
+        index = nxt
+    return merged
+
+
 def continues_body(prev, nxt):
     if word_row(prev) or word_row(nxt):
         return False
-    if re.search(r"[。！？!?：:]$", prev.strip()):
+    prev_text, nxt_text = prev.strip(), nxt.strip()
+    if re.search(r"[。！？!?：:]$", prev_text):
+        return False
+    if re.search(r"[）)]$", prev_text) and re.match(r"^[（(]", nxt_text):
         return False
     if len(prev.strip()) <= 4:
         return False
@@ -707,7 +783,7 @@ def join_bodies(blocks):
 
 
 def blocks_from_page(items, zh_items=None):
-    zh_segs = segments(zh_items) if zh_items else []
+    zh_segs = join_open_parens(segments(zh_items)) if zh_items else []
     blocks = []
     pending = None
 
@@ -717,7 +793,7 @@ def blocks_from_page(items, zh_items=None):
             blocks.append(pending)
             pending = None
 
-    for row in glue_chart(segments(items)):
+    for row in join_open_parens(glue_chart(segments(items))):
         line = row["text"]
         if re.fullmatch(r"[0-9]{1,3}", line):
             continue
@@ -742,6 +818,12 @@ def blocks_from_page(items, zh_items=None):
         spoken = speaker_of(line)
         if spoken:
             flush()
+            zh = nearest_zh(row, zh_segs)
+            if zh:
+                candidate = borrow_notes(line, zh)
+                if kana_count(line) < 2 and speaker_of(zh) and chinese_quality(zh) > chinese_quality(line):
+                    candidate = zh
+                spoken = speaker_of(candidate) or spoken
             name, rest = spoken
             ja, note = peel(rest)
             pending = {"type": "line", "speaker": name, "ja": ja, "note": note}
@@ -765,6 +847,9 @@ def blocks_from_page(items, zh_items=None):
         if block["type"] == "line":
             block["ja"] = re.sub(r"[　 ]+", "", block["ja"])
             if kana_count(block["ja"]) < 1:
+                if block.get("speaker") and HAN.search(block["ja"]):
+                    cleaned.append(block)
+                    continue
                 if block["note"]:
                     cleaned.append({"type": "body", "text": block["note"]})
                 continue
@@ -1020,6 +1105,26 @@ def polish_prose(text):
         if index % 2 == 0:
             parts[index] = part.replace("捕音", "辅音")
     text = "".join(parts)
+    text = text.replace("王字翔", "王宇翔").replace("王字期", "王宇翔")
+    text = text.replace("媽然一笑", "嫣然一笑").replace("場然一笑", "嫣然一笑").replace("妈然一笑", "嫣然一笑")
+    # 夹在日文里的旁白，整页简体识别经常跳过。对照书页逐条改。
+    for wrong, right in (
+        ("野子地的活文春了者高，筒住了", "听了她的话；又看了看高桥，简直呆住了"),
+        ("回辻光着者身后", "回过头看身后"),
+        ("没有那衞单", "也没有那么简单"),
+        ("小王有当失望", "小王有些失望"),
+        ("大家看业单", "给大家看菜单"),
+        ("逆给高赤的母", "递给高桥的母亲"),
+        ("正妻脱", "正要脱鞋"),
+        ("声音有料", "声音有些发抖"),
+        ("桂了活以合", "挂了电话以后"),
+        ("浦自活", "喃喃自语"),
+        ("3点左右怎祥？", "3点左右怎么样？"),
+        ("打兵丘球", "打乒乓球"),
+        ("你込泽那介人？", "你认识那个人吗？"),
+        ("私は我喜北茶，不辻不喜放喝咖啡。", "我喜欢喝乌龙茶，不过不喜欢喝咖啡。"),
+    ):
+        text = text.replace(wrong, right)
     text = re.sub(r"（([A-Za-z]+)0）", lambda match: "（" + match.group(1) + "o）", text)
     text = re.sub(r" +([」』])", r"\1", text)
     return text
@@ -1078,8 +1183,11 @@ def simplify_course(course):
                     block["text"] = simplify_text(block["text"])
                 elif kind in ("title", "head", "label") and block.get("text"):
                     block["text"] = simplify_heading(block["text"])
-                elif kind == "line" and block.get("note"):
-                    block["note"] = simplify_text(block["note"])
+                elif kind == "line":
+                    if block.get("note"):
+                        block["note"] = simplify_text(block["note"])
+                    if block.get("ja"):
+                        block["ja"] = block["ja"].replace("をしをし", "もしもし")
             for word in unit.get("words") or []:
                 if word.get("zh"):
                     word["zh"] = simplify_text(word["zh"])
@@ -1265,6 +1373,16 @@ def load(cache):
     return json.loads(cache.read_text())
 
 
+def last_cached(kind, part):
+    nums = []
+    for path in CACHE.glob(f"{kind}-*-{part}.json"):
+        try:
+            nums.append(int(path.name.split("-")[1]))
+        except ValueError:
+            pass
+    return max(nums) if nums else 0
+
+
 def build():
     ensure_bin()
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -1299,7 +1417,7 @@ def build():
     words = []
     lesson = None
     unit = None
-    for number in range(4, vocab.page_count + 1):
+    for number in range(4, last_cached("vocab", "ja") + 1):
         head_lesson, head_unit, _header = page_header(load(CACHE / f"vocab-{number}-head.json"))
         if head_lesson:
             lesson = head_lesson
@@ -1322,7 +1440,7 @@ def build():
     current_lesson = None
     current_unit = None
     order = []
-    for number in range(13, book.page_count + 1):
+    for number in range(13, last_cached("book", "body") + 1):
         head_lesson, head_unit, _header = page_header(load(CACHE / f"book-{number}-head.json"))
         body = load(CACHE / f"book-{number}-body.json")
         body_rows = rows_of(body)[:6] if body else []
@@ -1451,6 +1569,20 @@ def selftest():
     spoken = speaker_of("高橋：すみません！")
     assert spoken[0] == "高橋" and spoken[1] == "すみません！"
     assert speaker_of("意义：表示疑问。") is None
+    assert speaker_of("（清晨7：50。她迟到了）") is None
+    assert speaker_of("玉：あ、日本の方ですか。")[0] == "王"
+    wrapped = join_open_parens([
+        {"text": "（清晨7：50。不巧差一", "x": 0.03, "h": 0.02, "mid": 0.17},
+        {"text": "点撞上骑自行车的王宇翔）", "x": 0.03, "h": 0.02, "mid": 0.20},
+        {"text": "王：啊一！", "x": 0.03, "h": 0.02, "mid": 0.23},
+    ])
+    assert wrapped[0]["text"].endswith("王宇翔）") and wrapped[1]["text"] == "王：啊一！"
+    assert borrow_notes("土：（京務地）あ、昨日の方ですね。", "王：（惊讶地）、昨日の方。") == "土：（惊讶地）あ、昨日の方ですね。"
+    kept = join_bodies([
+        {"type": "body", "text": "（王呆呆地目送高桥远去）"},
+        {"type": "body", "text": "（次日，在校园内遇上了王）"},
+    ])
+    assert len(kept) == 2
     ja, note = peel("あ、日本の方ですか。（又看了看）こちらこそ。")
     assert "日本の方" in ja and "又看了看" in note and "（" not in ja
     assert role("学可目", 0.1, 0.025)["text"] == "学习目标"
