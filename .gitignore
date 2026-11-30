@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 
 # 教材扫描、识别缓存和整理后的课文留在本机，不进公开仓库
-data/ocr/
 
 # 本地编译出的识别程序
 tools/visionocr
