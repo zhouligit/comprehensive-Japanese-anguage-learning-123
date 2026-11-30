@@ -333,6 +333,7 @@
     document.body.classList.toggle("zh-off", !state.showZh);
     const back = document.getElementById("back");
     if (back) back.hidden = !viewing;
+    syncPeers();
     holdRail(kept);
     bindFind();
     savePrefs();

@@ -206,6 +206,7 @@
     document.body.classList.toggle("studying", viewing);
     const back = document.getElementById("back");
     if (back) back.hidden = !viewing;
+    syncPeers();
     holdRail(kept);
     bindFind();
     savePrefs();

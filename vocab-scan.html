@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>综合日语 · 单词扫描</title>
+  <link rel="icon" href="favicon-vocab.png?v=1" type="image/png" sizes="128x128">
+  <link rel="icon" href="favicon-vocab.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css?v=14">
+</head>
+<body>
+  <header class="top">
+    <button type="button" class="brand" data-act="back" aria-label="回到目录">
+      <div class="seal">词</div>
+      <div>
+        <h1>单词扫描</h1>
+        <p>第一册 · 第三版 · 原书</p>
+      </div>
+    </button>
+    <button type="button" id="back" hidden>目录</button>
+    <nav class="page-nav" aria-label="四个页面">
+      <span class="nav-link is-current" aria-current="page">单词扫描</span>
+      <a class="nav-link" data-peer="book.html" href="book.html">课文扫描</a>
+      <a class="nav-link" data-peer="vocab.html" href="vocab.html">原来的单词</a>
+      <a class="nav-link" data-peer="index.html" href="index.html">原来的课文</a>
+    </nav>
+  </header>
+  <div id="app"></div>
+  <script src="js/peers.js?v=1"></script>
+  <script src="js/vocab-scan.js?v=2"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <title>综合日语 · 单词分册</title>
   <link rel="icon" href="favicon-vocab.png?v=1" type="image/png" sizes="128x128">
   <link rel="icon" href="favicon-vocab.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="css/app.css?v=11">
+  <link rel="stylesheet" href="css/app.css?v=14">
   <link rel="stylesheet" href="css/vocab.css?v=1">
 </head>
 <body>
@@ -18,8 +18,13 @@
         <p>综合日语 · 第一册 · 第三版</p>
       </div>
     </button>
-    <a class="nav-link" href="index.html">课文</a>
     <button type="button" id="back" hidden>目录</button>
+    <nav class="page-nav" aria-label="四个页面">
+      <a class="nav-link" data-peer="vocab-scan.html" href="vocab-scan.html">单词扫描</a>
+      <a class="nav-link" data-peer="book.html" href="book.html">课文扫描</a>
+      <span class="nav-link is-current" aria-current="page">原来的单词</span>
+      <a class="nav-link" data-peer="index.html" href="index.html">原来的课文</a>
+    </nav>
     <label class="voice">语音
       <select id="voice" aria-label="日语语音"></select>
     </label>
@@ -27,7 +32,8 @@
   <p id="voicehint" class="hint" hidden>没有找到日语语音。macOS 打开「系统设置 → 辅助功能 → 朗读内容 → 系统语音 → 管理语音」，加上日语 Kyoko，然后刷新这页。</p>
   <p id="notice" class="notice" hidden></p>
   <div id="app"></div>
+  <script src="js/peers.js?v=1"></script>
   <script src="js/player.js"></script>
-  <script src="js/vocab.js?v=4"></script>
+  <script src="js/vocab.js?v=7"></script>
 </body>
 </html>

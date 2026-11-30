@@ -2,9 +2,13 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 4188;
+const BOOK = path.resolve(ROOT, "..", "综日1（第三版新批次）教材.pdf");
+const VOCAB = path.resolve(ROOT, "..", "综日1（第三版新批次）单词分册 （含修改笔记）.pdf");
+const SHEETS = path.join(ROOT, "data", "sheets");
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -19,8 +23,37 @@ function send(res, status, body, type) {
   res.end(body);
 }
 
+function sheetFile(src, page) {
+  const pageNo = Number(page);
+  if (!Number.isInteger(pageNo) || pageNo < 1 || pageNo > 400) return null;
+  if (src === "book") return { pdf: BOOK, index: pageNo - 1, file: path.join(SHEETS, `book-${pageNo}.png`) };
+  if (src === "vocab") return { pdf: VOCAB, index: pageNo + 2, file: path.join(SHEETS, `vocab-${pageNo}.png`) };
+  return null;
+}
+
+function renderSheet(spec) {
+  if (fs.existsSync(spec.file) && fs.statSync(spec.file).size > 0) return true;
+  fs.mkdirSync(SHEETS, { recursive: true });
+  const bin = path.join(ROOT, "tools", "pdfpage");
+  const result = spawnSync(bin, [spec.pdf, String(spec.index), spec.file, "1400"], { timeout: 20000 });
+  return result.status === 0 && fs.existsSync(spec.file);
+}
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
+  if (url.pathname === "/api/sheet") {
+    const spec = sheetFile(url.searchParams.get("src"), url.searchParams.get("page"));
+    if (!spec) {
+      send(res, 400, "bad page", "text/plain; charset=utf-8");
+      return;
+    }
+    if (!renderSheet(spec)) {
+      send(res, 502, "这一页没有画出来", "text/plain; charset=utf-8");
+      return;
+    }
+    send(res, 200, fs.readFileSync(spec.file), MIME[".png"]);
+    return;
+  }
   if (url.pathname === "/api/course" || url.pathname === "/api/vocab") {
     const name = url.pathname === "/api/vocab" ? "vocab.json" : "course.json";
     const file = path.join(ROOT, "data", name);
