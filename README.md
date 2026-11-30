@@ -4,8 +4,10 @@
 
 ## 启动
 
+在本目录执行：
+
 ```bash
-cd /Users/zhouli/data/doc/study/code/yanqu/comprehensive-Japanese-anguage-learning-123 && node server.js
+node server.js
 ```
 
 打开 http://127.0.0.1:4188 。关掉运行这条命令的终端，服务就停了。
