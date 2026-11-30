@@ -84,14 +84,7 @@ def printed_page(number):
 
 
 def take_accent(text):
-    match = ACCENT_RE.search(text)
-    if not match or not ex.KANA.search(text[:match.start()] or text):
-        return text, ""
-    raw = match.group(0).strip()
-    accent = "".join(ex.CIRCLED.get(ch, ch) for ch in raw)
-    for src in ("－", "−", "–", "—"):
-        accent = accent.replace(src, "-")
-    return text[:match.start()].strip(), accent
+    return ex.split_accent(text)
 
 
 def lesson_head(text):

@@ -2,7 +2,7 @@
  "title": "综合日语 第一册",
  "edition": "第三版",
  "part": "单词分册",
- "note": "黄底是书上用黄色标出的新增词。红笔圈在声调上的改动比较细，这一页没有逐个另标，声调仍照这一行印出来的数字。",
+ "note": "黄底是书上用黄色标出的新增词。印着两个数字的，两种声调都保留。红笔圈出来的，按圈中的数字。平板型被认成字母的，改回 0。",
  "lessons": [
   {
    "id": 2,
@@ -363,9 +363,9 @@
          "page": 2
         },
         {
-         "jp": "あれO",
-         "reading": "あれO",
-         "accent": "",
+         "jp": "あれ",
+         "reading": "あれ",
+         "accent": "0",
          "pos": "感",
          "zh": "（表示吃惊或诧异）诶",
          "sub": false,
@@ -541,7 +541,7 @@
         {
          "jp": "語彙",
          "reading": "ごい",
-         "accent": "1",
+         "accent": "0",
          "pos": "名",
          "zh": "词汇",
          "sub": true,
@@ -623,7 +623,7 @@
         {
          "jp": "私",
          "reading": "わたし",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "我",
          "sub": false,
@@ -667,7 +667,7 @@
         {
          "jp": "大学生",
          "reading": "だいがくせい",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "名",
          "zh": "大学生",
          "sub": false,
@@ -689,7 +689,7 @@
         {
          "jp": "学部",
          "reading": "がくぶ",
-         "accent": "1",
+         "accent": "0/1",
          "pos": "名",
          "zh": "学院；系",
          "sub": true,
@@ -738,7 +738,7 @@
         {
          "jp": "友達",
          "reading": "ともだち",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "朋友",
          "sub": false,
@@ -853,7 +853,7 @@
         {
          "jp": "父",
          "reading": "ちち",
-         "accent": "2",
+         "accent": "1/2",
          "pos": "名",
          "zh": "（我）父亲；（我）爸爸",
          "sub": false,
@@ -908,7 +908,7 @@
         {
          "jp": "姉",
          "reading": "あね",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "（我）姐姐",
          "sub": false,
@@ -1073,7 +1073,7 @@
         {
          "jp": "婚約者",
          "reading": "こんやくしゃ",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "名",
          "zh": "订婚对象；未婚夫；未婚妻",
          "sub": false,
@@ -1084,7 +1084,7 @@
         {
          "jp": "婚約",
          "reading": "こんやく",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "婚约；订婚",
          "sub": true,
@@ -1148,9 +1148,9 @@
          "page": 5
         },
         {
-         "jp": "あのO",
-         "reading": "あのO",
-         "accent": "",
+         "jp": "あの",
+         "reading": "あの",
+         "accent": "0",
          "pos": "連体",
          "zh": "（指代远离说话人、听话人双方的事物）那～",
          "sub": false,
@@ -1285,9 +1285,9 @@
          "page": 6
         },
         {
-         "jp": "こんにちはO",
-         "reading": "こんにちはO",
-         "accent": "5",
+         "jp": "こんにちは",
+         "reading": "こんにちは",
+         "accent": "0",
          "pos": "",
          "zh": "你好！",
          "sub": false,
@@ -1364,7 +1364,7 @@
         {
          "jp": "総合",
          "reading": "そうごう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・他II",
          "zh": "综合",
          "sub": true,
@@ -1463,7 +1463,7 @@
         {
          "jp": "うしょ）",
          "reading": "うしょ）",
-         "accent": "5",
+         "accent": "0/5",
          "pos": "",
          "zh": "硏究所",
          "sub": true,
@@ -1518,7 +1518,7 @@
         {
          "jp": "国際",
          "reading": "こくさい",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "国际",
          "sub": true,
@@ -1754,7 +1754,7 @@
         {
          "jp": "経済学部",
          "reading": "けいざいがくぶ",
-         "accent": "6",
+         "accent": "5/6",
          "pos": "名",
          "zh": "经济学院；经济学系",
          "sub": false,
@@ -1809,7 +1809,7 @@
         {
          "jp": "獣医学部",
          "reading": "じゅういがくぶ",
-         "accent": "6",
+         "accent": "5/6",
          "pos": "名",
          "zh": "兽医学院；兽医（学）系",
          "sub": false,
@@ -1820,7 +1820,7 @@
         {
          "jp": "水産学部",
          "reading": "すいさんがくぶ",
-         "accent": "6",
+         "accent": "5/6",
          "pos": "名",
          "zh": "水产学院；水产养殖学系",
          "sub": false,
@@ -1853,7 +1853,7 @@
         {
          "jp": "機関",
          "reading": "きかん",
-         "accent": "2",
+         "accent": "1/2",
          "pos": "名",
          "zh": "机构",
          "sub": true,
@@ -1941,7 +1941,7 @@
         {
          "jp": "スケジュール",
          "reading": "すけじゅーる",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "名",
          "zh": "日程；日程表",
          "sub": true,
@@ -1974,7 +1974,7 @@
         {
          "jp": "建物",
          "reading": "たてもの",
-         "accent": "3",
+         "accent": "2/3",
          "pos": "名",
          "zh": "建筑；建筑物",
          "sub": false,
@@ -2018,7 +2018,7 @@
         {
          "jp": "向こう",
          "reading": "むこう",
-         "accent": "2",
+         "accent": "2/0",
          "pos": "名",
          "zh": "对面；那边",
          "sub": false,
@@ -2159,9 +2159,9 @@
          "page": 9
         },
         {
-         "jp": "あそこO",
-         "reading": "あそこO",
-         "accent": "",
+         "jp": "あそこ",
+         "reading": "あそこ",
+         "accent": "0",
          "pos": "名",
          "zh": "（指代远离说话人、听话人双方的地点）那里",
          "sub": false,
@@ -2170,9 +2170,9 @@
          "page": 10
         },
         {
-         "jp": "それからO",
-         "reading": "それからO",
-         "accent": "",
+         "jp": "それから",
+         "reading": "それから",
+         "accent": "0",
          "pos": "接",
          "zh": "（表示添加）另外；还有之后；然后",
          "sub": false,
@@ -2392,7 +2392,7 @@
         {
          "jp": "明るい",
          "reading": "あかるい",
-         "accent": "",
+         "accent": "0",
          "pos": "形I",
          "zh": "明亮（的）；性格开朗（的）；对⋯⋯很了解",
          "sub": false,
@@ -2414,7 +2414,7 @@
         {
          "jp": "複雑",
          "reading": "ふくざっ",
-         "accent": "",
+         "accent": "0",
          "pos": "名・形II",
          "zh": "复杂（的）",
          "sub": false,
@@ -2425,7 +2425,7 @@
         {
          "jp": "問題",
          "reading": "もんだい",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "问题",
          "sub": false,
@@ -2469,7 +2469,7 @@
         {
          "jp": "喫茶店",
          "reading": "きっさてん",
-         "accent": "3",
+         "accent": "3/0",
          "pos": "名",
          "zh": "咖啡店；茶馆",
          "sub": false,
@@ -2930,7 +2930,7 @@
         {
          "jp": "芸術史",
          "reading": "げいじゅつし",
-         "accent": "4",
+         "accent": "3/4",
          "pos": "名",
          "zh": "艺术史",
          "sub": false,
@@ -3628,7 +3628,7 @@
         {
          "jp": "映画",
          "reading": "えいが",
-         "accent": "1",
+         "accent": "1/0",
          "pos": "名",
          "zh": "电影",
          "sub": false,
@@ -3725,9 +3725,9 @@
          "page": 17
         },
         {
-         "jp": "こそあどO",
-         "reading": "こそあどO",
-         "accent": "",
+         "jp": "こそあど",
+         "reading": "こそあど",
+         "accent": "0",
          "pos": "名",
          "zh": "（日语语法中具有指示功能的）",
          "sub": false,
@@ -3738,7 +3738,7 @@
         {
          "jp": "漢字",
          "reading": "かんじ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "汉字",
          "sub": false,
@@ -3782,7 +3782,7 @@
         {
          "jp": "片仮名",
          "reading": "かたかな",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "名",
          "zh": "片假名",
          "sub": false,
@@ -3802,9 +3802,9 @@
          "page": 17
         },
         {
-         "jp": "あまりO",
-         "reading": "あまりO",
-         "accent": "",
+         "jp": "あまり",
+         "reading": "あまり",
+         "accent": "0",
          "pos": "副",
          "zh": "（后接否定）（不）太；（不）怎么",
          "sub": false,
@@ -3890,9 +3890,9 @@
          "page": 17
         },
         {
-         "jp": "とってもO",
-         "reading": "とってもO",
-         "accent": "",
+         "jp": "とっても",
+         "reading": "とっても",
+         "accent": "0",
          "pos": "副",
          "zh": "（「」的口语表达方式，有强调程度之甚的语气）很；非常",
          "sub": false,
@@ -3980,7 +3980,7 @@
         {
          "jp": "体育館",
          "reading": "たいいくかん",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "名",
          "zh": "体育馆",
          "sub": false,
@@ -4046,7 +4046,7 @@
         {
          "jp": "おいしい",
          "reading": "おいしい",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "形I",
          "zh": "好吃（的）；美味（的）",
          "sub": false,
@@ -4057,7 +4057,7 @@
         {
          "jp": "多い",
          "reading": "おおい",
-         "accent": "2",
+         "accent": "1/2",
          "pos": "形I",
          "zh": "多（的）",
          "sub": false,
@@ -4593,9 +4593,9 @@
          "page": 20
         },
         {
-         "jp": "かばんO",
-         "reading": "かばんO",
-         "accent": "",
+         "jp": "かばん",
+         "reading": "かばん",
+         "accent": "0",
          "pos": "名",
          "zh": "包；皮包",
          "sub": false,
@@ -4770,7 +4770,7 @@
         {
          "jp": "最初",
          "reading": "さいしょ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "最初；最早（的）",
          "sub": false,
@@ -4814,7 +4814,7 @@
         {
          "jp": "買い物",
          "reading": "かいもの",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅲ",
          "zh": "买东西；购物",
          "sub": false,
@@ -4999,9 +4999,9 @@
          "page": 22
         },
         {
-         "jp": "イケメンO",
-         "reading": "いけめんO",
-         "accent": "",
+         "jp": "イケメン",
+         "reading": "いけめん",
+         "accent": "0",
          "pos": "名",
          "zh": "（「＋」的缩略说法）帅哥",
          "sub": false,
@@ -5224,9 +5224,9 @@
          "page": 23
         },
         {
-         "jp": "スマホO",
-         "reading": "すまほO",
-         "accent": "",
+         "jp": "スマホ",
+         "reading": "すまほ",
+         "accent": "0",
          "pos": "名",
          "zh": "（smartphone）的省略说法）智能手机",
          "sub": false,
@@ -5369,7 +5369,7 @@
         {
          "jp": "メール",
          "reading": "めーる",
-         "accent": "1",
+         "accent": "0/1",
          "pos": "名",
          "zh": "邮件",
          "sub": false,
@@ -5380,7 +5380,7 @@
         {
          "jp": "連絡",
          "reading": "れんらく",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅲ",
          "zh": "联系；联络",
          "sub": false,
@@ -5435,7 +5435,7 @@
         {
          "jp": "たまに",
          "reading": "たまに",
-         "accent": "3",
+         "accent": "0",
          "pos": "副",
          "zh": "偶尔",
          "sub": false,
@@ -5548,9 +5548,9 @@
          "page": 25
         },
         {
-         "jp": "するO",
-         "reading": "するO",
-         "accent": "",
+         "jp": "する",
+         "reading": "する",
+         "accent": "0",
          "pos": "他III",
          "zh": "做；干",
          "sub": false,
@@ -5770,7 +5770,7 @@
         {
          "jp": "探す",
          "reading": "さがす",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "找；寻找",
          "sub": false,
@@ -5863,7 +5863,7 @@
         {
          "jp": "近く",
          "reading": "ちかく",
-         "accent": "2",
+         "accent": "2/1",
          "pos": "名",
          "zh": "附近；周边；不久；即将",
          "sub": false,
@@ -6006,7 +6006,7 @@
         {
          "jp": "結果",
          "reading": "けっか",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "结果",
          "sub": false,
@@ -6028,7 +6028,7 @@
         {
          "jp": "統計",
          "reading": "とうけい",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "统计",
          "sub": true,
@@ -6072,7 +6072,7 @@
         {
          "jp": "公表",
          "reading": "こうひょう",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "公布",
          "sub": false,
@@ -6127,7 +6127,7 @@
         {
          "jp": "項目",
          "reading": "こうもく",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "项；项目",
          "sub": true,
@@ -6160,7 +6160,7 @@
         {
          "jp": "女性",
          "reading": "じょせい",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "女性",
          "sub": false,
@@ -6336,7 +6336,7 @@
         {
          "jp": "タブレット",
          "reading": "たぶれっと",
-         "accent": "3",
+         "accent": "1/3",
          "pos": "",
          "zh": "末」的省略说法）平板电脑",
          "sub": false,
@@ -6506,7 +6506,7 @@
         {
          "jp": "お茶",
          "reading": "おちゃ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "茶；茶水；茶叶",
          "sub": false,
@@ -6803,7 +6803,7 @@
         {
          "jp": "レベル",
          "reading": "れべる",
-         "accent": "1",
+         "accent": "1/0",
          "pos": "名",
          "zh": "水平；层次",
          "sub": true,
@@ -6825,7 +6825,7 @@
         {
          "jp": "足りる",
          "reading": "たりる",
-         "accent": "",
+         "accent": "0",
          "pos": "自Ⅱ",
          "zh": "足；够",
          "sub": false,
@@ -6880,7 +6880,7 @@
         {
          "jp": "息子",
          "reading": "むすこ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "儿子",
          "sub": false,
@@ -7077,7 +7077,7 @@
         {
          "jp": "チャット",
          "reading": "ちゃっと",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅲ",
          "zh": "聊天；网上聊天",
          "sub": false,
@@ -7203,7 +7203,7 @@
         {
          "jp": "大学祭",
          "reading": "だいがくさい",
-         "accent": "4",
+         "accent": "4/0",
          "pos": "名",
          "zh": "大学（文化）节",
          "sub": false,
@@ -7280,7 +7280,7 @@
         {
          "jp": "大会",
          "reading": "たいかい",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "大会；比赛",
          "sub": true,
@@ -7291,7 +7291,7 @@
         {
          "jp": "各国",
          "reading": "かっこく",
-         "accent": "1",
+         "accent": "1/0",
          "pos": "名",
          "zh": "各国",
          "sub": false,
@@ -7313,7 +7313,7 @@
         {
          "jp": "模擬店",
          "reading": "もぎてん",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "名",
          "zh": "模拟店铺；模拟摊位",
          "sub": false,
@@ -7512,7 +7512,7 @@
         {
          "jp": "旅行",
          "reading": "りょこう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅲ",
          "zh": "旅行；旅游",
          "sub": false,
@@ -7715,7 +7715,7 @@
         {
          "jp": "不安",
          "reading": "ふあん",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "不安（的）；担心",
          "sub": true,
@@ -7847,7 +7847,7 @@
         {
          "jp": "訪問",
          "reading": "ほうもん",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "访问",
          "sub": true,
@@ -7891,7 +7891,7 @@
         {
          "jp": "たくさん",
          "reading": "たくさん",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "名・副",
          "zh": "很多；大量",
          "sub": true,
@@ -8100,7 +8100,7 @@
         {
          "jp": "久しぶり",
          "reading": "ひさしぶり",
-         "accent": "5",
+         "accent": "0/5",
          "pos": "名・形II",
          "zh": "许久；好久；隔了很长时间",
          "sub": false,
@@ -8166,7 +8166,7 @@
         {
          "jp": "近づく",
          "reading": "ちかづく",
-         "accent": "3",
+         "accent": "3/0",
          "pos": "自Ⅰ",
          "zh": "接近",
          "sub": false,
@@ -8175,9 +8175,9 @@
          "page": 36
         },
         {
-         "jp": "そしてO",
-         "reading": "そしてO",
-         "accent": "",
+         "jp": "そして",
+         "reading": "そして",
+         "accent": "0",
          "pos": "接助",
          "zh": "然后；于是",
          "sub": false,
@@ -8237,7 +8237,7 @@
         {
          "jp": "借りる",
          "reading": "かりる",
-         "accent": "",
+         "accent": "0",
          "pos": "他II",
          "zh": "（向别人）借",
          "sub": false,
@@ -8248,7 +8248,7 @@
         {
          "jp": "若者",
          "reading": "わかもの",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "年轻人",
          "sub": false,
@@ -8259,7 +8259,7 @@
         {
          "jp": "親友",
          "reading": "しんゆう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "好朋友；挚友",
          "sub": false,
@@ -8270,7 +8270,7 @@
         {
          "jp": "結婚",
          "reading": "けっこん",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "结婚",
          "sub": false,
@@ -8589,7 +8589,7 @@
         {
          "jp": "楽しみ",
          "reading": "たのしみ",
-         "accent": "3",
+         "accent": "3/4/0",
          "pos": "名・形II",
          "zh": "乐趣；期待；期盼",
          "sub": false,
@@ -8620,9 +8620,9 @@
          "page": 39
         },
         {
-         "jp": "いるO",
-         "reading": "いるO",
-         "accent": "",
+         "jp": "いる",
+         "reading": "いる",
+         "accent": "0",
          "pos": "自Ⅱ",
          "zh": "（人或动物）有；在",
          "sub": false,
@@ -8655,7 +8655,7 @@
         {
          "jp": "観光",
          "reading": "かんこう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・他II",
          "zh": "观光；旅游",
          "sub": true,
@@ -8666,7 +8666,7 @@
         {
          "jp": "それじゃ",
          "reading": "それじゃ",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "接",
          "zh": "（「」的口语表达方式）那么",
          "sub": false,
@@ -8781,7 +8781,7 @@
         {
          "jp": "上",
          "reading": "うえ",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "名",
          "zh": "上面",
          "sub": false,
@@ -8853,7 +8853,7 @@
         {
          "jp": "庭",
          "reading": "にわ",
-         "accent": "",
+         "accent": "0",
          "pos": "",
          "zh": "庭院；院子",
          "sub": false,
@@ -8985,7 +8985,7 @@
         {
          "jp": "中国博物館",
          "reading": "ちゅうごくはくぶつかん",
-         "accent": "4",
+         "accent": "1-4",
          "pos": "",
          "zh": "中国博物馆",
          "sub": false,
@@ -9054,9 +9054,9 @@
          "page": 40
         },
         {
-         "jp": "するO",
-         "reading": "するO",
-         "accent": "",
+         "jp": "する",
+         "reading": "する",
+         "accent": "0",
          "pos": "他III",
          "zh": "（N）决定；要；选择",
          "sub": false,
@@ -9133,7 +9133,7 @@
         {
          "jp": "日",
          "reading": "くち",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "嘴；口味",
          "sub": false,
@@ -9210,7 +9210,7 @@
         {
          "jp": "きつい",
          "reading": "きつい",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "形I",
          "zh": "紧；勒",
          "sub": false,
@@ -9314,7 +9314,7 @@
         {
          "jp": "連休",
          "reading": "れんきゅう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "连休；长假",
          "sub": false,
@@ -9424,7 +9424,7 @@
         {
          "jp": "頭",
          "reading": "あたま",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "名",
          "zh": "头；头脑",
          "sub": false,
@@ -9479,7 +9479,7 @@
         {
          "jp": "赤",
          "reading": "あか",
-         "accent": "2",
+         "accent": "1",
          "pos": "名",
          "zh": "红色",
          "sub": false,
@@ -9826,7 +9826,7 @@
         {
          "jp": "戦国",
          "reading": "せんごく",
-         "accent": "1",
+         "accent": "0/1",
          "pos": "名",
          "zh": "战国",
          "sub": true,
@@ -9936,7 +9936,7 @@
         {
          "jp": "紀元前",
          "reading": "きげんぜん",
-         "accent": "2",
+         "accent": "4/2",
          "pos": "名",
          "zh": "公元前",
          "sub": false,
@@ -10112,7 +10112,7 @@
         {
          "jp": "想像",
          "reading": "そうぞう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・他III",
          "zh": "想象",
          "sub": false,
@@ -10215,7 +10215,7 @@
         {
          "jp": "クリック",
          "reading": "くりっく",
-         "accent": "1",
+         "accent": "2/1",
          "pos": "名・他II",
          "zh": "点击",
          "sub": false,
@@ -10237,7 +10237,7 @@
         {
          "jp": "言う",
          "reading": "いう",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "他I",
          "zh": "说；叫；讲",
          "sub": false,
@@ -10330,7 +10330,7 @@
         {
          "jp": "お皿",
          "reading": "おさら",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "盘子",
          "sub": false,
@@ -10385,7 +10385,7 @@
         {
          "jp": "運ぶ",
          "reading": "はこぶ",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "搬运；运送",
          "sub": false,
@@ -10874,7 +10874,7 @@
         {
          "jp": "花瓶",
          "reading": "かびん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "花甁",
          "sub": false,
@@ -10995,7 +10995,7 @@
         {
          "jp": "お湯",
          "reading": "おゆ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "热水",
          "sub": false,
@@ -11017,7 +11017,7 @@
         {
          "jp": "飲み物",
          "reading": "のみもの",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "名",
          "zh": "饮料；饮品",
          "sub": false,
@@ -11072,7 +11072,7 @@
         {
          "jp": "置く",
          "reading": "おく",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "放；放置",
          "sub": false,
@@ -11116,7 +11116,7 @@
         {
          "jp": "考える",
          "reading": "かんがえる",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "他II",
          "zh": "想；思考；思索",
          "sub": false,
@@ -11231,7 +11231,7 @@
         {
          "jp": "大多数",
          "reading": "だいたすう",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "名",
          "zh": "大多数",
          "sub": false,
@@ -11440,7 +11440,7 @@
         {
          "jp": "売る",
          "reading": "うる",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "卖；出售",
          "sub": false,
@@ -11462,7 +11462,7 @@
         {
          "jp": "マントウ",
          "reading": "まんとう",
-         "accent": "1",
+         "accent": "3/1",
          "pos": "名",
          "zh": "馒头（也作「」）",
          "sub": false,
@@ -11549,9 +11549,9 @@
          "page": 52
         },
         {
-         "jp": "いろんなO",
-         "reading": "いろんなO",
-         "accent": "",
+         "jp": "いろんな",
+         "reading": "いろんな",
+         "accent": "0",
          "pos": "連体",
          "zh": "街（「」的口语",
          "sub": false,
@@ -11562,7 +11562,7 @@
         {
          "jp": "店員",
          "reading": "てんいん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "形式）各种各样（的）店员；售货员",
          "sub": false,
@@ -11727,7 +11727,7 @@
         {
          "jp": "栄養剤",
          "reading": "えいようざい",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "名",
          "zh": "营养药；补药",
          "sub": false,
@@ -11804,7 +11804,7 @@
         {
          "jp": "鹿",
          "reading": "しか",
-         "accent": "2",
+         "accent": "2/0",
          "pos": "名",
          "zh": "鹿",
          "sub": false,
@@ -11952,7 +11952,7 @@
         {
          "jp": "駅前",
          "reading": "えきまえ",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "名",
          "zh": "站前；车站前",
          "sub": false,
@@ -12018,7 +12018,7 @@
         {
          "jp": "切手",
          "reading": "きって",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "邮票",
          "sub": false,
@@ -12166,7 +12166,7 @@
         {
          "jp": "美術館",
          "reading": "びじゅつかん",
-         "accent": "3",
+         "accent": "2/3",
          "pos": "名",
          "zh": "美术馆",
          "sub": false,
@@ -12210,7 +12210,7 @@
         {
          "jp": "制作",
          "reading": "せいさく",
-         "accent": "",
+         "accent": "0",
          "pos": "名・他I",
          "zh": "制作",
          "sub": false,
@@ -12287,7 +12287,7 @@
         {
          "jp": "飲食店",
          "reading": "いんしょくてん",
-         "accent": "4",
+         "accent": "3/4",
          "pos": "名",
          "zh": "饮食店；小吃店",
          "sub": false,
@@ -12391,7 +12391,7 @@
         {
          "jp": "お探し",
          "reading": "おさがし",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "（「探寸」的礼貌说法）找",
          "sub": false,
@@ -12422,9 +12422,9 @@
          "page": 56
         },
         {
-         "jp": "するO",
-         "reading": "するO",
-         "accent": "",
+         "jp": "する",
+         "reading": "する",
+         "accent": "0",
          "pos": "自Ⅱ",
          "zh": "价值~",
          "sub": false,
@@ -12499,9 +12499,9 @@
          "page": 56
         },
         {
-         "jp": "そちらO",
-         "reading": "そちらO",
-         "accent": "",
+         "jp": "そちら",
+         "reading": "そちら",
+         "accent": "0",
          "pos": "名",
          "zh": "那个；那位",
          "sub": false,
@@ -12561,7 +12561,7 @@
         {
          "jp": "自転車",
          "reading": "じてんしゃ",
-         "accent": "2",
+         "accent": "2/0",
          "pos": "名",
          "zh": "自行车",
          "sub": false,
@@ -12572,7 +12572,7 @@
         {
          "jp": "フランス",
          "reading": "ふらんす",
-         "accent": "",
+         "accent": "0",
          "pos": "固有名",
          "zh": "法国",
          "sub": false,
@@ -12758,7 +12758,7 @@
         {
          "jp": "説明書",
          "reading": "せつめいしょ",
-         "accent": "5",
+         "accent": "0/5",
          "pos": "名",
          "zh": "说明书",
          "sub": false,
@@ -12780,7 +12780,7 @@
         {
          "jp": "お買い上げ",
          "reading": "おかいあげ",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "买；购买",
          "sub": false,
@@ -12901,7 +12901,7 @@
         {
          "jp": "切り替える",
          "reading": "きりかえる",
-         "accent": "3",
+         "accent": "4/3",
          "pos": "他II",
          "zh": "替换；切换；转换",
          "sub": false,
@@ -12956,7 +12956,7 @@
         {
          "jp": "元",
          "reading": "もと",
-         "accent": "1",
+         "accent": "1/0",
          "pos": "名",
          "zh": "原来；原因；来源；根本；基础",
          "sub": false,
@@ -12978,7 +12978,7 @@
         {
          "jp": "画面",
          "reading": "がめん",
-         "accent": "1",
+         "accent": "1/0",
          "pos": "名",
          "zh": "画面",
          "sub": false,
@@ -13060,7 +13060,7 @@
         {
          "jp": "毎月",
          "reading": "まいつき",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "每月",
          "sub": false,
@@ -13071,7 +13071,7 @@
         {
          "jp": "貯める",
          "reading": "ためる",
-         "accent": "",
+         "accent": "0",
          "pos": "他II",
          "zh": "存（钱）；攒（钱）",
          "sub": false,
@@ -13145,9 +13145,9 @@
          "page": 59
         },
         {
-         "jp": "しかたO",
-         "reading": "しかたO",
-         "accent": "",
+         "jp": "しかた",
+         "reading": "しかた",
+         "accent": "0",
          "pos": "名",
          "zh": "办法；方法",
          "sub": false,
@@ -13213,7 +13213,7 @@
         {
          "jp": "捨てる",
          "reading": "すてる",
-         "accent": "",
+         "accent": "0",
          "pos": "他II",
          "zh": "扔；丢弃",
          "sub": false,
@@ -13317,7 +13317,7 @@
         {
          "jp": "カンニング",
          "reading": "かんにんぐ",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "作弊",
          "sub": false,
@@ -13408,9 +13408,9 @@
          "page": 60
         },
         {
-         "jp": "なくすO",
-         "reading": "なくすO",
-         "accent": "",
+         "jp": "なくす",
+         "reading": "なくす",
+         "accent": "0",
          "pos": "他I",
          "zh": "弄丢；丢失；遗失；失去",
          "sub": false,
@@ -13792,9 +13792,9 @@
          "page": 61
         },
         {
-         "jp": "やせるO",
-         "reading": "やせるO",
-         "accent": "",
+         "jp": "やせる",
+         "reading": "やせる",
+         "accent": "0",
          "pos": "自Ⅱ",
          "zh": "瘦；消瘦",
          "sub": false,
@@ -13903,7 +13903,7 @@
         {
          "jp": "習慣",
          "reading": "しゅうかん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "习惯",
          "sub": false,
@@ -14071,9 +14071,9 @@
          "page": 63
         },
         {
-         "jp": "さようならO",
-         "reading": "さようならO",
-         "accent": "",
+         "jp": "さようなら",
+         "reading": "さようなら",
+         "accent": "0",
          "pos": "",
          "zh": "（彼此将会很长时间不再相见时，语气较正式严肃）再见",
          "sub": false,
@@ -14248,9 +14248,9 @@
          "page": 64
         },
         {
-         "jp": "えっとO",
-         "reading": "えっとO",
-         "accent": "",
+         "jp": "えっと",
+         "reading": "えっと",
+         "accent": "0",
          "pos": "感",
          "zh": "（表示在思考或犹豫）嗯那个",
          "sub": false,
@@ -14305,7 +14305,7 @@
         {
          "jp": "前門",
          "reading": "ぜんもん",
-         "accent": "",
+         "accent": "0",
          "pos": "固有名",
          "zh": "（北京）前门",
          "sub": false,
@@ -14316,7 +14316,7 @@
         {
          "jp": "開演",
          "reading": "かいえん",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自他III",
          "zh": "开演",
          "sub": false,
@@ -14338,7 +14338,7 @@
         {
          "jp": "正門",
          "reading": "せいもん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "正门",
          "sub": false,
@@ -14475,7 +14475,7 @@
         {
          "jp": "規準",
          "reading": "きじゅん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "基准；标准",
          "sub": false,
@@ -14519,7 +14519,7 @@
         {
          "jp": "用法",
          "reading": "ようほう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "用法",
          "sub": false,
@@ -14552,7 +14552,7 @@
         {
          "jp": "乗車",
          "reading": "じょうしゃ",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "乘车",
          "sub": true,
@@ -14607,7 +14607,7 @@
         {
          "jp": "気持ち",
          "reading": "きもち",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "心情",
          "sub": false,
@@ -14673,7 +14673,7 @@
         {
          "jp": "鼻",
          "reading": "はな",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "鼻子",
          "sub": false,
@@ -14739,7 +14739,7 @@
         {
          "jp": "生む。",
          "reading": "うむ",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "生；产生",
          "sub": false,
@@ -14805,7 +14805,7 @@
         {
          "jp": "履物",
          "reading": "はきもの",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "鞋子",
          "sub": false,
@@ -14852,9 +14852,9 @@
        "name": "新出单词",
        "words": [
         {
-         "jp": "きっとO",
-         "reading": "きっとO",
-         "accent": "",
+         "jp": "きっと",
+         "reading": "きっと",
+         "accent": "0",
          "pos": "副",
          "zh": "肯定；一定",
          "sub": false,
@@ -14865,7 +14865,7 @@
         {
          "jp": "影響",
          "reading": "えいきょう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "影响",
          "sub": false,
@@ -14997,7 +14997,7 @@
         {
          "jp": "得意",
          "reading": "とくい",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "名・形II",
          "zh": "熟练；擅长",
          "sub": false,
@@ -15019,7 +15019,7 @@
         {
          "jp": "苦手",
          "reading": "にがて",
-         "accent": "3",
+         "accent": "0/3",
          "pos": "名・形II",
          "zh": "不擅长（的）",
          "sub": false,
@@ -15030,7 +15030,7 @@
         {
          "jp": "関係",
          "reading": "かんけい",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "关系；相关；有关",
          "sub": false,
@@ -15134,7 +15134,7 @@
         {
          "jp": "白黒",
          "reading": "しろくろ",
-         "accent": "1",
+         "accent": "0/1",
          "pos": "名",
          "zh": "黑白",
          "sub": false,
@@ -15277,7 +15277,7 @@
         {
          "jp": "眠る",
          "reading": "ねむる",
-         "accent": "",
+         "accent": "0",
          "pos": "自Ⅰ",
          "zh": "睡觉",
          "sub": false,
@@ -15372,7 +15372,7 @@
         {
          "jp": "狂言",
          "reading": "のうきょうげん",
-         "accent": "5",
+         "accent": "3/5",
          "pos": "固有名",
          "zh": "能与狂言；能乐狂言",
          "sub": false,
@@ -15427,7 +15427,7 @@
         {
          "jp": "もともと",
          "reading": "もともと",
-         "accent": "4",
+         "accent": "4/0",
          "pos": "副",
          "zh": "原本；本来",
          "sub": false,
@@ -15449,7 +15449,7 @@
         {
          "jp": "格好",
          "reading": "かっこう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "外观；打扮；样子",
          "sub": false,
@@ -15746,7 +15746,7 @@
         {
          "jp": "化け物",
          "reading": "ばけもの",
-         "accent": "4",
+         "accent": "3/4",
          "pos": "名",
          "zh": "妖怪",
          "sub": false,
@@ -15944,7 +15944,7 @@
         {
          "jp": "チケット",
          "reading": "ちけっと",
-         "accent": "1",
+         "accent": "2/1",
          "pos": "名",
          "zh": "（机、车）票；门票；入场券",
          "sub": false,
@@ -16032,7 +16032,7 @@
         {
          "jp": "失敗",
          "reading": "しっぱい",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自山",
          "zh": "失败",
          "sub": false,
@@ -16098,7 +16098,7 @@
         {
          "jp": "眠い",
          "reading": "ねむい",
-         "accent": "2",
+         "accent": "0/2",
          "pos": "形I",
          "zh": "困（的）；犯困（的）",
          "sub": false,
@@ -16129,9 +16129,9 @@
          "page": 72
         },
         {
-         "jp": "やるO",
-         "reading": "やるO",
-         "accent": "",
+         "jp": "やる",
+         "reading": "やる",
+         "accent": "0",
          "pos": "他I",
          "zh": "做；从事；给（晚辈、地位低的人东西或给动物喂",
          "sub": false,
@@ -16142,7 +16142,7 @@
         {
          "jp": "相撲",
          "reading": "すもう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "食、植物浇水）相扑",
          "sub": false,
@@ -16262,7 +16262,7 @@
         {
          "jp": "出し物",
          "reading": "だしもの",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "名",
          "zh": "节目",
          "sub": false,
@@ -16430,7 +16430,7 @@
          "page": 73
         },
         {
-         "jp": "UFO",
+         "jp": "UF",
          "reading": "ゆーふぉー",
          "accent": "1",
          "pos": "名",
@@ -16524,7 +16524,7 @@
         {
          "jp": "渡す",
          "reading": "わたす",
-         "accent": "",
+         "accent": "0",
          "pos": "他I",
          "zh": "交给；递给",
          "sub": false,
@@ -16546,7 +16546,7 @@
         {
          "jp": "自分",
          "reading": "じぶん",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "自己",
          "sub": false,
@@ -16557,7 +16557,7 @@
         {
          "jp": "スタート",
          "reading": "すたーと",
-         "accent": "2",
+         "accent": "2/0",
          "pos": "名・自Ⅱ",
          "zh": "开始",
          "sub": false,
@@ -16588,9 +16588,9 @@
          "page": 74
         },
         {
-         "jp": "ぬいぐるみO",
-         "reading": "ぬいぐるみO",
-         "accent": "",
+         "jp": "ぬいぐるみ",
+         "reading": "ぬいぐるみ",
+         "accent": "0",
          "pos": "名",
          "zh": "毛绒玩具；布娃娃",
          "sub": false,
@@ -16623,7 +16623,7 @@
         {
          "jp": "お正月",
          "reading": "おしょうがつ",
-         "accent": "5",
+         "accent": "0/5",
          "pos": "名",
          "zh": "正月；新年（礼貌说法）",
          "sub": false,
@@ -16634,7 +16634,7 @@
         {
          "jp": "正月",
          "reading": "しょうがつ",
-         "accent": "4",
+         "accent": "4/0",
          "pos": "名",
          "zh": "正月；新年",
          "sub": false,
@@ -16832,7 +16832,7 @@
         {
          "jp": "成長",
          "reading": "せいちょう",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅲ",
          "zh": "成长",
          "sub": false,
@@ -17002,7 +17002,7 @@
         {
          "jp": "構成",
          "reading": "こうせい",
-         "accent": "",
+         "accent": "0",
          "pos": "名・自Ⅱ",
          "zh": "构成；组织；组成",
          "sub": false,
@@ -17013,7 +17013,7 @@
         {
          "jp": "経歴",
          "reading": "けいれき",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "经历",
          "sub": false,
@@ -17090,7 +17090,7 @@
         {
          "jp": "身近",
          "reading": "みぢか",
-         "accent": "",
+         "accent": "0",
          "pos": "名・形II",
          "zh": "身边；跟前",
          "sub": false,
@@ -17112,7 +17112,7 @@
         {
          "jp": "答える",
          "reading": "こたえる",
-         "accent": "2",
+         "accent": "3/2",
          "pos": "自Ⅱ",
          "zh": "回答",
          "sub": false,
@@ -17156,7 +17156,7 @@
         {
          "jp": "表明",
          "reading": "ひょうめい",
-         "accent": "",
+         "accent": "0",
          "pos": "名・他II",
          "zh": "表明",
          "sub": false,
@@ -17167,7 +17167,7 @@
         {
          "jp": "日常",
          "reading": "にちじょう",
-         "accent": "",
+         "accent": "0",
          "pos": "名",
          "zh": "日常",
          "sub": false,
@@ -17233,7 +17233,7 @@
         {
          "jp": "誇り",
          "reading": "ほこり",
-         "accent": "3",
+         "accent": "3/0",
          "pos": "名",
          "zh": "自豪；骄傲",
          "sub": false,
@@ -17255,7 +17255,7 @@
         {
          "jp": "広げる",
          "reading": "ひろげる",
-         "accent": "",
+         "accent": "0",
          "pos": "他II",
          "zh": "扩展；拓展",
          "sub": false,

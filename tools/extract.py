@@ -20,6 +20,12 @@ SRC = ROOT / "tools" / "visionocr.m"
 
 CIRCLED = {"⓪": "0", "◎": "0", "①": "1", "②": "2", "③": "3", "④": "4",
            "⑤": "5", "⑥": "6", "⑦": "7", "⑧": "8", "⑨": "9", "⑩": "10"}
+# 平板的双圈常被认成拉丁字母 O 或 @。只认贴在假名、括号后面的那一个。
+HEIBAN_MISREAD = re.compile(r"(?<=[ぁ-んァ-ヶー）)】])\s*[@＠Oo〇]\s*$")
+ACCENT_RUN = re.compile(
+    r"(?:[⓪◎①②③④⑤⑥⑦⑧⑨⑩](?:\s*[-－−–—]?\s*[⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9])*"
+    r"|[0-9]\s*[⓪◎①②③④⑤⑥⑦⑧⑨⑩](?:\s*[-－−–—]?\s*[⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9])*)"
+)
 NOT_SPEAKER = {
     "意义", "意義", "意必", "译文", "洋文", "功能", "注意", "说明", "説明",
     "例句", "例词", "例文", "接续", "接練", "表达", "表現", "解说", "解説",
@@ -142,26 +148,48 @@ def unit_of(text):
     return int(match.group(1)), short_title(match.group(2))
 
 
+def norm_head(text):
+    """词条开头的项目符号不是词的一部分。"""
+    return re.sub(r"^[•·○●\s]+", "", text or "")
+
+
+def split_accent(text):
+    """声调在词尾。带连字符的是复合词前后两截，挨在一起的是两种都可的读法。"""
+    text = re.sub(r"\s*[<＜][^>＞]{0,16}[>＞]", " ", text).strip()
+    text = HEIBAN_MISREAD.sub(" 0", text)
+    cut = ACCENT_RUN.search(text)
+    if cut:
+        text = text[:cut.end()].strip()
+    match = re.search(
+        r"((?:[⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9])(?:\s*[-－−–—]?\s*(?:[⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9]))*)\s*$",
+        text,
+    )
+    if not match or not KANA.search(text[:match.start()] or ""):
+        return text, ""
+    tokens = re.findall(r"[⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9]|[-－−–—]", match.group(1))
+    if any(token in "-－−–—" for token in tokens):
+        accent = "".join("-" if token in "-－−–—" else CIRCLED.get(token, token) for token in tokens)
+        accent = re.sub(r"-+", "-", accent).strip("-")
+    else:
+        nums = [CIRCLED.get(token, token) for token in tokens]
+        if len(nums) == 2 and nums[0] == nums[1]:
+            nums = nums[:1]
+        accent = nums[0] if len(nums) == 1 else "/".join(nums)
+    return text[:match.start()].strip(), accent
+
+
 def parse_word(text):
-    text = clean(text)
+    text = clean(norm_head(text))
     if not text or text in {"新出単語", "新出单語"}:
         return None
     if re.fullmatch(r"[0-9]+-[0-9]+", text) or unit_of(text):
         return None
     pos = ""
-    pos_match = re.search(r"<([^>]{1,16})>", text)
+    pos_match = re.search(r"[<＜]([^>＞]{1,16})[>＞]", text)
     if pos_match:
         pos = pos_norm(pos_match.group(1))
         text = (text[:pos_match.start()] + " " + text[pos_match.end():]).strip()
-    cut = re.search(r"[⓪◎①②③④⑤⑥⑦⑧⑨⑩](?:[-－−–—][⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9]+)?", text)
-    if cut:
-        text = text[:cut.end()].strip()
-    accent = ""
-    accent_match = re.search(r"([⓪◎①②③④⑤⑥⑦⑧⑨⑩0-9]+(?:-[0-9]+)*)\s*$", text)
-    if accent_match and KANA.search(text[:accent_match.start()] or text):
-        raw = accent_match.group(1)
-        accent = "".join(CIRCLED.get(ch, ch) for ch in raw)
-        text = text[:accent_match.start()].strip()
+    text, accent = split_accent(text)
     reading = ""
     surface = text
     paren = re.match(r"^(.+?)[（(]([^）)]+)[）)]\s*(.*)$", text)
@@ -1564,6 +1592,18 @@ def selftest():
     assert word["jp"] == "新出" and word["reading"] == "しんしゅつ" and word["accent"] == "0"
     word = parse_word("はじめまして④初氿")
     assert word["reading"] == "はじめまして" and word["accent"] == "4"
+    word = parse_word("父（ちち） ①②")
+    assert word["accent"] == "1/2" and word["reading"] == "ちち"
+    word = parse_word("おいしい 0③")
+    assert word["accent"] == "0/3" and word["reading"] == "おいしい"
+    word = parse_word("第2課 （だいにか） ①-①")
+    assert word["accent"] == "1-1"
+    word = parse_word("私（わたし）@")
+    assert word["jp"] == "私" and word["reading"] == "わたし" and word["accent"] == "0"
+    word = parse_word("友達（ともだち）O")
+    assert word["reading"] == "ともだち" and word["accent"] == "0"
+    word = parse_word("赤（あか） ①")
+    assert word["accent"] == "1"
     word = parse_word("ユニット（unit）① <名>")
     assert word["jp"] == "ユニット" and "ゆ" in word["reading"]
     spoken = speaker_of("高橋：すみません！")
