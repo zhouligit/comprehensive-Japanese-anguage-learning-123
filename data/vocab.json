@@ -1397,7 +1397,7 @@
         {
          "jp": "-数",
          "reading": "-すう",
-         "accent": "",
+         "accent": "1",
          "pos": "接尾",
          "zh": "数；数量",
          "sub": true,
@@ -1406,11 +1406,22 @@
          "page": 6
         },
         {
+         "jp": "約",
+         "reading": "やく",
+         "accent": "1",
+         "pos": "副",
+         "zh": "大约；大概",
+         "sub": false,
+         "fresh": false,
+         "ink": false,
+         "page": 7
+        },
+        {
          "jp": "-名",
          "reading": "-めい",
          "accent": "",
          "pos": "接尾",
-         "zh": "（表示人数。「-人（）」的郑重说",
+         "zh": "（表示人数。「-人（-にん）」的郑重说法）～位；～名；～人",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -1421,7 +1432,7 @@
          "reading": "ぶんけいがくぶ",
          "accent": "5",
          "pos": "名",
-         "zh": "法）～位；～名；～人文科院系",
+         "zh": "文科院系",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -1657,6 +1668,17 @@
          "fresh": false,
          "ink": false,
          "page": 7
+        },
+        {
+         "jp": "努力",
+         "reading": "どりょく",
+         "accent": "1",
+         "pos": "名・自サ",
+         "zh": "努力",
+         "sub": false,
+         "fresh": false,
+         "ink": false,
+         "page": 8
         },
         {
          "jp": "積み重ね",

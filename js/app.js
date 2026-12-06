@@ -214,6 +214,11 @@
     return `<section class="preface">${goals.length ? `<h3>学习目标</h3>${goalHtml}` : ""}${points.length ? `<h3>学习要点</h3>${pointHtml}` : ""}</section>`;
   }
 
+  function origButton(clip, label) {
+    const from = clip.length > 2 ? ` data-src="/api/audio?kind=book&id=${esc(String(clip[2]))}"` : "";
+    return `<button type="button" class="line-play" data-act="clip" data-start="${clip[0]}" data-end="${clip[1]}"${from} aria-label="${label}">原声</button>`;
+  }
+
   function renderStudy() {
     const item = current();
     if (!item) return `<p class="foot">这一节没有内容。</p>`;
@@ -223,6 +228,13 @@
     const prev = index > 0 ? flat[index - 1].unit.id : "";
     const next = index < flat.length - 1 ? flat[index + 1].unit.id : "";
     const blocks = unit.blocks.map((block, i) => {
+      if (block.type === "chart") {
+        const chart = chartHtml(block);
+        const clip = clipAt(state.clips, "book", unit.id, i);
+        if (!clip) return chart;
+        const orig = origButton(clip, "听这一行原声");
+        return `<div class="dlg-line"><div class="dlg-body">${chart}</div><div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot"></span></div></div>`;
+      }
       if (block.type !== "line") {
         if (i === 0 && block.type === "title" && block.text === unit.title) return "";
         const prev = unit.blocks[i - 1];
@@ -233,7 +245,7 @@
       const zh = block.note ? `<p class="zh">${esc(block.note)}</p>` : "";
       const clip = clipAt(state.clips, "book", unit.id, i);
       const orig = clip
-        ? `<button type="button" class="line-play" data-act="clip" data-start="${clip[0]}" data-end="${clip[1]}" aria-label="听这一句原声">原声</button>`
+        ? origButton(clip, "听这一句原声")
         : "";
       const play = `<button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(speakable(block.ja))}" aria-label="读这一句">播放</button>`;
       const slots = `<div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot">${play}</span></div>`;
