@@ -9,7 +9,17 @@ const PORT = Number(process.env.PORT) || 4188;
 const BOOK = path.resolve(ROOT, "..", "综日1（第三版新批次）教材.pdf");
 const VOCAB = path.resolve(ROOT, "..", "综日1（第三版新批次）单词分册 （含修改笔记）.pdf");
 const SHEETS = path.join(ROOT, "data", "sheets");
-const AUDIO = path.resolve(ROOT, "..", "综合日语第一册第三版MP3", "综合日语第一册第三版MP3");
+function audioDir() {
+  let dir = path.join(ROOT, "mp3");
+  for (let i = 0; i < 4; i += 1) {
+    if (fs.existsSync(path.join(dir, "正文"))) return dir;
+    const nested = path.join(dir, "综合日语第一册第三版MP3");
+    if (!fs.existsSync(nested)) break;
+    dir = nested;
+  }
+  return path.join(ROOT, "mp3");
+}
+const AUDIO = audioDir();
 const BOOK_AUDIO = {
   "4-2": "4-2课文音频.mp3",
   "4-3": "4-3课文音频.mp3",

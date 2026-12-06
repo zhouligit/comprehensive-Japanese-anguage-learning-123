@@ -12,7 +12,19 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-AUDIO = ROOT.parent / "综合日语第一册第三版MP3" / "综合日语第一册第三版MP3"
+def audio_root():
+    directory = ROOT / "mp3"
+    for _ in range(4):
+        if (directory / "正文").is_dir():
+            return directory
+        nested = directory / "综合日语第一册第三版MP3"
+        if not nested.is_dir():
+            break
+        directory = nested
+    return ROOT / "mp3"
+
+
+AUDIO = audio_root()
 WAV = Path("/tmp/yanqu-audio")
 MODEL = "mlx-community/whisper-small-mlx"
 BOOK_ALIAS = {
