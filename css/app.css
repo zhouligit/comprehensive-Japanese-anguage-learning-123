@@ -355,6 +355,36 @@ body.studying .rail {
   border-right: 1px solid var(--line);
 }
 body.studying .study-main { overflow: auto; padding: 28px 48px 72px; }
+body.studying .rail-toggle {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 280px;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.85rem 0.42rem;
+  border-radius: 10px;
+  background: var(--paper-2);
+  box-shadow: 0 2px 8px rgba(70, 42, 18, 0.14);
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+}
+body.studying .rail-toggle::after { content: "收起"; }
+body.studying.rail-hidden .study-layout { grid-template-columns: 0 minmax(0, 1fr); }
+body.studying.rail-hidden .rail {
+  overflow: hidden;
+  min-width: 0;
+  padding: 0;
+  border-right: 0;
+  visibility: hidden;
+}
+body.studying.rail-hidden .rail-toggle {
+  left: 0;
+  transform: translate(0, -50%);
+  border-radius: 0 10px 10px 0;
+}
+body.studying.rail-hidden .rail-toggle::after { content: "目录"; }
 .sheet-pages { display: flex; flex-direction: column; gap: 28px; align-items: center; }
 .sheet-page { margin: 0; width: min(100%, 920px); }
 .sheet-page figcaption { margin: 0 0 8px; color: var(--soft); font-size: 0.85rem; }
@@ -380,6 +410,14 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
   body.studying { height: auto; overflow: auto; display: block; }
   body.studying .study-layout { height: auto; grid-template-columns: 1fr; }
   body.studying .rail { max-height: 42vh; }
+  body.studying .rail-toggle,
+  body.studying.rail-hidden .rail-toggle {
+    left: 0;
+    transform: translate(0, -50%);
+    border-radius: 0 10px 10px 0;
+  }
+  body.studying.rail-hidden .study-layout { grid-template-columns: 1fr; }
+  body.studying.rail-hidden .rail { display: none; }
   body.studying .study-main { padding: 18px 14px 48px; }
   .word-head, .word-row {
     grid-template-columns: minmax(5rem, 1.2fr) minmax(4rem, 1fr) 2.8rem minmax(4rem, 1.2fr) auto;

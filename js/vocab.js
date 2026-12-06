@@ -217,7 +217,7 @@
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
     const held = holdDisc();
     app.innerHTML = viewing
-      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${renderStudy()}</div></div>`
+      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${renderStudy()}</div></div>`
       : renderToc(false);
     document.body.classList.toggle("studying", viewing);
     const back = document.getElementById("back");
