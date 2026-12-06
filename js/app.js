@@ -9,6 +9,7 @@
     playing: false,
     solo: null,
     query: "",
+    clips: {},
   };
   const player = SogoPlayer.create({
     getRate: () => state.rate,
@@ -230,13 +231,19 @@
       }
       const who = block.speaker ? `<span class="who">${esc(block.speaker)}：</span>` : "";
       const zh = block.note ? `<p class="zh">${esc(block.note)}</p>` : "";
+      const clip = clipAt(state.clips, "book", unit.id, i);
+      const orig = clip
+        ? `<button type="button" class="line-play" data-act="clip" data-start="${clip[0]}" data-end="${clip[1]}" aria-label="听这一句原声">原声</button>`
+        : "";
+      const play = `<button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(speakable(block.ja))}" aria-label="读这一句">播放</button>`;
+      const slots = `<div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot">${play}</span></div>`;
       return `<div class="dlg" data-copy="${esc(block.ja)}">
         <div class="dlg-line">
           <div class="dlg-body">
             <div class="sentence" lang="ja">${who}${sentenceHtml(block)}</div>
             ${zh}
           </div>
-          <button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(speakable(block.ja))}" aria-label="读这一句">播放</button>
+          ${slots}
         </div>
       </div>`;
     }).join("");
@@ -258,6 +265,7 @@
     return `<article class="stage">
       <p class="kicker">第${lesson.id}课 ${esc(lesson.title)}　${pages}</p>
       <h2 class="study-title">${esc(unit.title || "单元" + unit.no)}</h2>
+      ${discMarkup("book", unit.id)}
       ${preface(lesson, unit)}
       <div class="sheet">${blocks || `<p class="foot">这一节没有认出正文。</p>`}</div>
       <div class="transport">
@@ -286,6 +294,7 @@
     return `<article class="stage">
       <p class="kicker">课文前面</p>
       <h2 class="study-title">主要出场人物</h2>
+      ${discMarkup("book", "cast")}
       <p class="lead">这几位会在后面的课文里反复出现。先认一下名字，再进目录里的某一课。</p>
       <div class="people">${people}</div>
     </article>`;
@@ -326,6 +335,7 @@
     }
     const viewing = state.unitId === "cast" || current();
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
+    const held = holdDisc();
     app.innerHTML = viewing
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${state.unitId === "cast" ? renderCast() : renderStudy()}</div></div>`
       : renderToc(false);
@@ -336,6 +346,7 @@
     syncPeers();
     holdRail(kept);
     bindFind();
+    wakeDisc(held);
     savePrefs();
   }
 
@@ -431,6 +442,7 @@
       }
       speakLine(index, next);
     };
+    pauseDisc();
     player.stop();
     state.playing = true;
     next();
@@ -466,7 +478,16 @@
       if (state.playing && state.solo == null) halt();
       else playFrom(0);
     }
+    if (act === "clip") {
+      player.stop();
+      state.playing = false;
+      state.solo = null;
+      const main = document.getElementById("play");
+      if (main) main.textContent = "播放";
+      playSlice(button.dataset.start, button.dataset.end, button);
+    }
     if (act === "line") {
+      pauseDisc();
       const index = Number(button.dataset.i);
       if (state.solo === index) halt();
       else {
@@ -480,6 +501,7 @@
       }
     }
     if (act === "word") {
+      pauseDisc();
       halt();
       player.speak(button.dataset.say, { onError: (message) => notice(message) });
     }
@@ -515,6 +537,7 @@
   async function init() {
     loadPrefs();
     document.body.addEventListener("click", onClick);
+    document.addEventListener("disc-play", () => halt());
     document.addEventListener("copy", onCopy);
     document.addEventListener("keydown", onKey);
     document.getElementById("back").addEventListener("click", showCatalog);
@@ -538,6 +561,12 @@
       return;
     }
     state.course = await res.json();
+    try {
+      const clips = await fetch("/data/clips.json");
+      state.clips = clips.ok ? await clips.json() : {};
+    } catch (error) {
+      state.clips = {};
+    }
     const id = location.hash.replace("#", "");
     if (knownId(id)) state.unitId = id;
     render();

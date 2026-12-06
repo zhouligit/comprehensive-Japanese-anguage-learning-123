@@ -8,6 +8,7 @@
     query: "",
     freshOnly: false,
     playing: false,
+    clips: {},
   };
   const player = SogoPlayer.create({
     getRate: () => state.rate,
@@ -87,18 +88,25 @@
     return wordsOf(unit).filter((word) => !state.freshOnly || word.fresh);
   }
 
-  function wordRow(word) {
+  function wordRow(word, index) {
     const accent = word.accent ? `<sup>${esc(word.accent)}</sup>` : "";
     const classes = ["word-row"];
     if (word.fresh) classes.push("is-fresh");
     if (word.sub) classes.push("is-sub");
     if (state.query.trim() && matches(word, state.query.trim())) classes.push("hit");
+    const clip = clipAt(state.clips, "vocab", state.unitId, index);
+    const from = clip && clip.length > 2 ? clip[2] : "";
+    const src = from ? ` data-src="/api/audio?kind=vocab&id=${esc(from)}"` : "";
+    const orig = clip
+      ? `<button type="button" class="line-play" data-act="clip" data-start="${clip[0]}" data-end="${clip[1]}"${src} aria-label="听这个词的原声">原声</button>`
+      : "";
+    const play = `<button type="button" class="line-play" data-act="word" data-say="${esc(word.reading)}" aria-label="读这个词">播放</button>`;
     return `<div class="${classes.join(" ")}" data-copy="${esc(word.reading)}" id="w-${esc(word.reading)}">
       <span class="word-kana">${esc(word.reading)}${accent}</span>
       <span class="word-jp">${esc(word.jp)}</span>
       <span class="word-pos">${esc(word.pos || "")}</span>
       <span class="word-zh">${esc(word.zh || "")}</span>
-      <button type="button" class="line-play" data-act="word" data-say="${esc(word.reading)}" aria-label="读这个词">播放</button>
+      <div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot">${play}</span></div>
     </div>`;
   }
 
@@ -152,8 +160,14 @@
       ? `出场人名　${pages}`
       : `第${lesson.id}课 ${esc(lesson.title)}　${pages}`;
     const shown = new Set(visibleWords(unit).map((word) => `${word.group}|${word.jp}|${word.reading}`));
+    let ordinal = 0;
     const groups = unit.groups.map((group) => {
-      const rows = group.words.filter((word) => shown.has(`${group.name}|${word.jp}|${word.reading}`)).map(wordRow).join("");
+      const rows = group.words.map((word) => {
+        const index = ordinal;
+        ordinal += 1;
+        if (!shown.has(`${group.name}|${word.jp}|${word.reading}`)) return "";
+        return wordRow(word, index);
+      }).join("");
       if (!rows) return "";
       const head = group.name === title ? "" : `<h3 class="group-name">${esc(group.name)}</h3>`;
       return `${head}<div class="word-list">${rows}</div>`;
@@ -166,13 +180,14 @@
     return `<article class="stage">
       <p class="kicker">${kicker}</p>
       <h2 class="study-title">${esc(title)}</h2>
+      ${discMarkup("vocab", unit.id)}
       <div class="unit-tools">
         <button type="button" data-act="fresh" class="${state.freshOnly ? "on" : ""}" ${freshCount || state.freshOnly ? "" : "disabled"}>只看新增${freshCount ? `（${freshCount}）` : ""}</button>
         <button type="button" id="play" data-act="play">${state.playing ? "停止" : "朗读这一节"}</button>
         ${rates}
       </div>
       <div class="vocab">
-        <div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span></span></div>
+        <div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span class="play-cols"></span></div>
         ${groups || `<p class="foot">${state.freshOnly ? "这一节没有黄底的新增词。" : "这一节没有对上的词。"}</p>`}
       </div>
       <div class="transport">
@@ -200,6 +215,7 @@
     const app = document.getElementById("app");
     const viewing = Boolean(current());
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
+    const held = holdDisc();
     app.innerHTML = viewing
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${renderStudy()}</div></div>`
       : renderToc(false);
@@ -209,6 +225,7 @@
     syncPeers();
     holdRail(kept);
     bindFind();
+    wakeDisc(held);
     savePrefs();
     const hit = document.querySelector(".study-main .hit");
     if (hit) hit.scrollIntoView({ block: "center" });
@@ -256,6 +273,7 @@
     if (!item) return;
     const words = visibleWords(item.unit);
     let index = 0;
+    pauseDisc();
     const step = () => {
       if (!state.playing || index >= words.length) {
         state.playing = false;
@@ -291,7 +309,15 @@
       state.freshOnly = !state.freshOnly;
       render();
     }
+    if (act === "clip") {
+      player.stop();
+      state.playing = false;
+      const main = document.getElementById("play");
+      if (main) main.textContent = "朗读这一节";
+      playSlice(button.dataset.start, button.dataset.end, button);
+    }
     if (act === "word") {
+      pauseDisc();
       player.stop();
       state.playing = false;
       player.speak(button.dataset.say, { onError: (message) => notice(message) });
@@ -329,6 +355,12 @@
   async function init() {
     loadPrefs();
     document.body.addEventListener("click", onClick);
+    document.addEventListener("disc-play", () => {
+      player.stop();
+      state.playing = false;
+      const button = document.getElementById("play");
+      if (button) button.textContent = "朗读这一节";
+    });
     document.addEventListener("copy", onCopy);
     document.getElementById("back").addEventListener("click", showCatalog);
     document.getElementById("voice").addEventListener("change", (event) => {
@@ -351,6 +383,12 @@
       return;
     }
     state.book = await res.json();
+    try {
+      const clips = await fetch("/data/clips.json");
+      state.clips = clips.ok ? await clips.json() : {};
+    } catch (error) {
+      state.clips = {};
+    }
     const id = location.hash.replace("#", "");
     if (knownId(id)) state.unitId = id;
     render();

@@ -110,6 +110,7 @@
     return `<article class="stage">
       <p class="kicker">第${lesson.id}课 ${esc(lesson.title)}${pages ? "　" + pages : ""}</p>
       <h2 class="study-title">${esc(unit.title || "单元" + unit.no)}</h2>
+      ${discMarkup("book", unit.id)}
       ${sheetHtml(list)}
       <div class="transport">
         <button type="button" data-act="prev" data-id="${esc(prev)}" ${prev ? "" : "disabled"}>上一节</button>
@@ -123,6 +124,7 @@
     return `<article class="stage">
       <p class="kicker">课文前面　教材第 14 页</p>
       <h2 class="study-title">主要出场人物</h2>
+      ${discMarkup("book", "cast")}
       ${sheetHtml([14])}
     </article>`;
   }
@@ -162,6 +164,7 @@
     }
     const viewing = state.unitId === "cast" || current();
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
+    const held = holdDisc();
     app.innerHTML = viewing
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><div class="study-main">${state.unitId === "cast" ? renderCast() : renderStudy()}</div></div>`
       : renderToc(false);
@@ -171,6 +174,7 @@
     syncPeers();
     holdRail(kept);
     bindFind();
+    wakeDisc(held);
     fillSheetText();
   }
 
@@ -180,12 +184,16 @@
       fetch(`/api/sheet-text?src=${layer.dataset.src}&page=${layer.dataset.page}`)
         .then((res) => (res.ok ? res.json() : []))
         .then((lines) => {
-          const paint = () => {
+          const paint = (tries = 0) => {
             if (!layer.isConnected || !Array.isArray(lines)) return;
             const height = img.getBoundingClientRect().height;
+            if (height < 40 && tries < 8) {
+              requestAnimationFrame(() => paint(tries + 1));
+              return;
+            }
             layer.innerHTML = lines.map((line) => {
               const size = Math.max(1, height * (Number(line.h) || 0) / 100 * 0.82);
-              return `<span style="left:${line.l}%;top:${line.t}%;width:${line.w}%;height:${line.h}%;font-size:${size}px">${esc(line.text)}</span>`;
+              return `<span style="left:${line.l}%;top:${line.t}%;width:${line.w}%;height:${line.h}%;font-size:${size}px">${esc(line.text)}\n</span>`;
             }).join("");
           };
           if (img.complete && img.naturalHeight) paint();

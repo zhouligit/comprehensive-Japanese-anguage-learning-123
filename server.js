@@ -9,6 +9,13 @@ const PORT = Number(process.env.PORT) || 4188;
 const BOOK = path.resolve(ROOT, "..", "综日1（第三版新批次）教材.pdf");
 const VOCAB = path.resolve(ROOT, "..", "综日1（第三版新批次）单词分册 （含修改笔记）.pdf");
 const SHEETS = path.join(ROOT, "data", "sheets");
+const AUDIO = path.resolve(ROOT, "..", "综合日语第一册第三版MP3", "综合日语第一册第三版MP3");
+const BOOK_AUDIO = {
+  "4-2": "4-2课文音频.mp3",
+  "4-3": "4-3课文音频.mp3",
+  "10-3": "10-3课文音频.mp3",
+  "11-1": "11-1课文音频.mp3",
+};
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -92,6 +99,54 @@ function sheetLines(src, page) {
   }));
 }
 
+function audioFile(kind, id) {
+  if (kind === "book" && id === "cast") return path.join(AUDIO, "登场人物.mp3");
+  if (!/^(?:[1-9]|1[0-2])-[1-3]$/.test(id || "")) return null;
+  if (kind === "book") return path.join(AUDIO, "正文", BOOK_AUDIO[id] || `${id}.mp3`);
+  if (kind === "vocab") {
+    if (id.startsWith("1-")) return null;
+    return path.join(AUDIO, "单词表", `${id}.mp3`);
+  }
+  return null;
+}
+
+function sendStream(req, res, file, type) {
+  const total = fs.statSync(file).size;
+  const header = req.headers.range;
+  if (!header) {
+    res.writeHead(200, {
+      "Content-Type": type,
+      "Content-Length": total,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "private, max-age=86400",
+    });
+    fs.createReadStream(file).pipe(res);
+    return;
+  }
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match || (match[1] === "" && match[2] === "")) {
+    res.writeHead(416, { "Content-Range": `bytes */${total}` });
+    res.end();
+    return;
+  }
+  let start = match[1] === "" ? Math.max(0, total - Number(match[2])) : Number(match[1]);
+  let end = match[1] === "" || match[2] === "" ? total - 1 : Number(match[2]);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= total) {
+    res.writeHead(416, { "Content-Range": `bytes */${total}` });
+    res.end();
+    return;
+  }
+  end = Math.min(end, total - 1);
+  res.writeHead(206, {
+    "Content-Type": type,
+    "Content-Length": end - start + 1,
+    "Content-Range": `bytes ${start}-${end}/${total}`,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private, max-age=86400",
+  });
+  fs.createReadStream(file, { start, end }).pipe(res);
+}
+
 function renderSheet(spec) {
   if (fs.existsSync(spec.file) && fs.statSync(spec.file).size > 0) return true;
   fs.mkdirSync(SHEETS, { recursive: true });
@@ -102,6 +157,15 @@ function renderSheet(spec) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
+  if (url.pathname === "/api/audio") {
+    const file = audioFile(url.searchParams.get("kind"), url.searchParams.get("id"));
+    if (!file || !file.startsWith(AUDIO + path.sep) || !fs.existsSync(file)) {
+      send(res, 404, "没有这一节的录音", "text/plain; charset=utf-8");
+      return;
+    }
+    sendStream(req, res, file, "audio/mpeg");
+    return;
+  }
   if (url.pathname === "/api/sheet-text") {
     const lines = sheetLines(url.searchParams.get("src"), url.searchParams.get("page"));
     if (!lines) {
