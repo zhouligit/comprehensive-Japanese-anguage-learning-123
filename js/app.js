@@ -353,8 +353,9 @@
       : renderToc(false);
     document.body.classList.toggle("studying", Boolean(viewing));
     document.body.classList.toggle("zh-off", !state.showZh);
-    const back = document.getElementById("back");
-    if (back) back.hidden = !viewing;
+    const flat = units();
+    const at = flat.findIndex((row) => row.unit.id === state.unitId);
+    syncUnitNav(at > 0 ? flat[at - 1].unit.id : "", at >= 0 && at < flat.length - 1 ? flat[at + 1].unit.id : "");
     syncPeers();
     holdRail(kept);
     bindFind();

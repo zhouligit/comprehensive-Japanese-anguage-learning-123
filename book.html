@@ -6,7 +6,7 @@
   <title>综合日语 · 课文扫描</title>
   <link rel="icon" href="favicon.png?v=1" type="image/png" sizes="128x128">
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="css/app.css?v=19">
+  <link rel="stylesheet" href="css/app.css?v=20">
 </head>
 <body>
   <header class="top">
@@ -17,7 +17,11 @@
         <p>第一册 · 第三版 · 原书</p>
       </div>
     </button>
-    <button type="button" id="back" hidden>目录</button>
+    <nav class="unit-nav" id="unit-nav" hidden aria-label="前后页">
+      <button type="button" id="prev" data-act="prev" disabled>上一页</button>
+      <button type="button" id="back">目录</button>
+      <button type="button" id="next" data-act="next" disabled>下一页</button>
+    </nav>
     <nav class="page-nav" aria-label="四个页面">
       <a class="nav-link" data-peer="vocab-scan.html" href="vocab-scan.html">单词扫描</a>
       <span class="nav-link is-current" aria-current="page">课文扫描</span>
@@ -26,8 +30,8 @@
     </nav>
   </header>
   <div id="app"></div>
-  <script src="js/peers.js?v=2"></script>
+  <script src="js/peers.js?v=3"></script>
   <script src="js/disc.js?v=1"></script>
-  <script src="js/book.js?v=8"></script>
+  <script src="js/book.js?v=9"></script>
 </body>
 </html>

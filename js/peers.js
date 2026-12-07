@@ -17,6 +17,22 @@ function syncRailToggle() {
   });
 }
 
+function syncUnitNav(prev, next) {
+  const nav = document.getElementById("unit-nav");
+  if (!nav) return;
+  nav.hidden = !document.body.classList.contains("studying");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  if (prevBtn) {
+    prevBtn.disabled = !prev;
+    prevBtn.dataset.id = prev || "";
+  }
+  if (nextBtn) {
+    nextBtn.disabled = !next;
+    nextBtn.dataset.id = next || "";
+  }
+}
+
 try {
   if (sessionStorage.getItem("sogo-rail-hidden") === "1") document.body.classList.add("rail-hidden");
 } catch (error) {

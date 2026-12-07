@@ -132,8 +132,9 @@
       ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${renderStudy()}</div></div>`
       : renderToc(false);
     document.body.classList.toggle("studying", viewing);
-    const back = document.getElementById("back");
-    if (back) back.hidden = !viewing;
+    const flat = units();
+    const at = flat.findIndex((row) => row.unit.id === state.unitId);
+    syncUnitNav(at > 0 ? flat[at - 1].unit.id : "", at >= 0 && at < flat.length - 1 ? flat[at + 1].unit.id : "");
     syncPeers();
     holdRail(kept);
     bindFind();

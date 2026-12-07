@@ -61,7 +61,13 @@ button.brand {
   text-align: left;
 }
 .brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 19.5rem; margin-right: 0; }
-.top #back { grid-column: 2; justify-self: start; }
+.unit-nav {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-self: start;
+}
 
 .seal {
   display: grid;
@@ -405,7 +411,7 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
 
 @media (max-width: 840px) {
   .top { display: flex; flex-wrap: wrap; }
-  button.brand, .brand, .top #back, .page-nav, .voice { width: auto; grid-column: auto; }
+  button.brand, .brand, .unit-nav, .page-nav, .voice { width: auto; grid-column: auto; }
   .nav-link { width: auto; padding: 0.45rem 0.9rem; }
   body.studying { height: auto; overflow: auto; display: block; }
   body.studying .study-layout { height: auto; grid-template-columns: 1fr; }
