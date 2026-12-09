@@ -284,6 +284,21 @@ button.brand {
 .dlg-line { display: flex; align-items: center; gap: 14px; }
 .dlg-body { flex: 1; min-width: 0; }
 .sentence { font-size: 1.35rem; line-height: 2.8; }
+.sentence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem 1rem;
+}
+.sentence-row .sentence { flex: 1 1 auto; min-width: 0; }
+p.line-tr {
+  flex: none;
+  max-width: 42%;
+  margin: 0.72rem 0 0 auto;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: right;
+  color: var(--soft);
+}
 ruby.rub { ruby-position: over; }
 ruby.rub rt {
   font-size: 0.58em;

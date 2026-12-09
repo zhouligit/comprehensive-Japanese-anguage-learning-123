@@ -68,12 +68,11 @@
     return [...text].map((ch, index) => `<span class="ch" data-i="${index}">${esc(ch)}</span>`).join("");
   }
 
-  function sentenceHtml(block) {
-    const tokens = block.tokens;
-    if (!tokens || !tokens.length) return chars(block.ja);
+  function pieceHtml(tokens, indexed) {
     let index = 0;
     return tokens.map((token) => {
       const body = [...token.t].map((ch) => {
+        if (!indexed) return esc(ch);
         const html = `<span class="ch" data-i="${index}">${esc(ch)}</span>`;
         index += 1;
         return html;
@@ -81,6 +80,12 @@
       if (!token.r) return body;
       return `<ruby class="rub">${body}<rt>${esc(token.r)}</rt></ruby>`;
     }).join("");
+  }
+
+  function sentenceHtml(block) {
+    const tokens = block.tokens;
+    if (!tokens || !tokens.length) return chars(block.ja);
+    return pieceHtml(tokens, true);
   }
 
   function lastId() {
@@ -241,8 +246,13 @@
         const follow = prev && prev.type === block.type && (block.type === "goal" || block.type === "point" || block.type === "body");
         return plainBlock(block, follow);
       }
-      const who = block.speaker ? `<span class="who">${esc(block.speaker)}：</span>` : "";
+      const whoText = block.speakerTokens && block.speakerTokens.length
+        ? pieceHtml(block.speakerTokens, false)
+        : esc(block.speaker || "");
+      const who = block.speaker ? `<span class="who">${whoText}：</span>` : "";
       const zh = block.note ? `<p class="zh">${esc(block.note)}</p>` : "";
+      const tr = block.tr ? `<p class="line-tr zh">${esc(block.tr)}</p>` : "";
+      const sentence = `<div class="sentence" lang="ja">${who}${sentenceHtml(block)}</div>`;
       const clip = clipAt(state.clips, "book", unit.id, i);
       const orig = clip
         ? origButton(clip, "听这一句原声")
@@ -252,7 +262,7 @@
       return `<div class="dlg" data-copy="${esc(block.ja)}">
         <div class="dlg-line">
           <div class="dlg-body">
-            <div class="sentence" lang="ja">${who}${sentenceHtml(block)}</div>
+            ${tr ? `<div class="sentence-row">${sentence}${tr}</div>` : sentence}
             ${zh}
           </div>
           ${slots}
