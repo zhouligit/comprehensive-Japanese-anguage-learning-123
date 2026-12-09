@@ -4,6 +4,7 @@ function syncPeers() {
     link.href = link.dataset.peer + hash;
   });
   syncRailToggle();
+  syncPlayToggle();
 }
 
 function railHidden() {
@@ -14,6 +15,17 @@ function syncRailToggle() {
   const hidden = railHidden();
   document.querySelectorAll(".rail-toggle").forEach((button) => {
     button.setAttribute("aria-label", hidden ? "打开目录" : "隐藏目录");
+  });
+}
+
+function playHidden() {
+  return document.body.classList.contains("play-hidden");
+}
+
+function syncPlayToggle() {
+  const hidden = playHidden();
+  document.querySelectorAll(".play-toggle").forEach((button) => {
+    button.setAttribute("aria-label", hidden ? "打开播放" : "隐藏播放");
   });
 }
 
@@ -35,6 +47,7 @@ function syncUnitNav(prev, next) {
 
 try {
   if (sessionStorage.getItem("sogo-rail-hidden") === "1") document.body.classList.add("rail-hidden");
+  if (sessionStorage.getItem("sogo-play-hidden") === "1") document.body.classList.add("play-hidden");
 } catch (error) {
   /* 记住目录是否收起，失败也不影响翻页 */
 }
@@ -49,4 +62,16 @@ document.addEventListener("click", (event) => {
     /* 记不住就只在这一页生效 */
   }
   syncRailToggle();
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".play-toggle");
+  if (!button) return;
+  document.body.classList.toggle("play-hidden", !playHidden());
+  try {
+    sessionStorage.setItem("sogo-play-hidden", playHidden() ? "1" : "0");
+  } catch (error) {
+    /* 记不住就只在这一页生效 */
+  }
+  syncPlayToggle();
 });

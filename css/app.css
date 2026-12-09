@@ -321,8 +321,13 @@ body.zh-off .zh { display: none; }
   flex: none;
   align-items: center;
 }
+.play-cols.play-only { grid-template-columns: 4.6rem; }
+.play-cols > span:not(.play-slot) { text-align: center; }
 .play-slot { display: flex; }
 .play-slot .line-play { width: 100%; }
+body.play-hidden .col-play { display: none; }
+body.play-hidden .play-cols { grid-template-columns: 4.6rem; }
+body.play-hidden .play-cols.play-only { display: none; }
 .transport { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 .vocab { margin-top: 28px; }
@@ -411,6 +416,23 @@ body.studying.rail-hidden .rail-toggle {
   border-radius: 0 10px 10px 0;
 }
 body.studying.rail-hidden .rail-toggle::after { content: "目录"; }
+body.studying .play-toggle {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: 0;
+  transform: translate(0, -50%);
+  margin: 0;
+  padding: 0.85rem 0.42rem;
+  border-radius: 10px 0 0 10px;
+  background: var(--paper-2);
+  box-shadow: 0 2px 8px rgba(70, 42, 18, 0.14);
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+}
+body.studying .play-toggle::after { content: "收起"; }
+body.studying.play-hidden .play-toggle::after { content: "播放"; }
 .sheet-pages { display: flex; flex-direction: column; gap: 28px; align-items: center; }
 .sheet-page { margin: 0; width: min(100%, 920px); }
 .sheet-page figcaption { margin: 0 0 8px; color: var(--soft); font-size: 0.85rem; }
@@ -450,5 +472,8 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
     gap: 6px 10px;
   }
   .play-cols { grid-template-columns: 3.6rem 3.6rem; column-gap: 6px; }
+  .play-cols.play-only,
+  body.play-hidden .play-cols { grid-template-columns: 3.6rem; }
   .play-slot .line-play { padding-left: 0.35rem; padding-right: 0.35rem; }
+  body.studying .study-main { padding-right: 2.6rem; }
 }

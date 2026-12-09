@@ -238,7 +238,7 @@
         const clip = clipAt(state.clips, "book", unit.id, i);
         if (!clip) return chart;
         const orig = origButton(clip, "听这一行原声");
-        return `<div class="dlg-line"><div class="dlg-body">${chart}</div><div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot"></span></div></div>`;
+        return `<div class="dlg-line"><div class="dlg-body">${chart}</div><div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot col-play"></span></div></div>`;
       }
       if (block.type !== "line") {
         if (i === 0 && block.type === "title" && block.text === unit.title) return "";
@@ -258,7 +258,7 @@
         ? origButton(clip, "听这一句原声")
         : "";
       const play = `<button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(speakable(block.ja))}" aria-label="读这一句">播放</button>`;
-      const slots = `<div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot">${play}</span></div>`;
+      const slots = `<div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot col-play">${play}</span></div>`;
       return `<div class="dlg" data-copy="${esc(block.ja)}">
         <div class="dlg-line">
           <div class="dlg-body">
@@ -276,7 +276,7 @@
         <span class="word-jp">${esc(word.jp)}</span>
         <span class="word-pos">${esc(word.pos || "")}</span>
         <span class="word-zh">${esc(word.zh || "")}</span>
-        <button type="button" class="line-play" data-act="word" data-say="${esc(word.reading)}" aria-label="读这个词">播放</button>
+        <div class="play-cols play-only"><span class="play-slot col-play"><button type="button" class="line-play" data-act="word" data-say="${esc(word.reading)}" aria-label="读这个词">播放</button></span></div>
       </div>`;
     }).join("");
     const rates = RATES.map((rate) => {
@@ -301,7 +301,7 @@
         <button type="button" data-act="next" data-id="${esc(next)}" ${next ? "" : "disabled"}>下一节</button>
       </div>
     </article>
-    ${words ? `<div class="vocab"><h2>本课生词</h2><div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span></span></div><div class="word-list">${words}</div></div>` : ""}
+    ${words ? `<div class="vocab"><h2>本课生词</h2><div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span class="play-cols play-only"><span class="col-play">播放</span></span></div><div class="word-list">${words}</div></div>` : ""}
     <p class="foot">复制生词得到这一行的假名。复制对话得到这一行的日语句子，不含前面的人名。文字从扫描版识别，和书上不一致时以书为准。</p>`;
   }
 
@@ -359,7 +359,7 @@
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
     const held = holdDisc();
     app.innerHTML = viewing
-      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${state.unitId === "cast" ? renderCast() : renderStudy()}</div></div>`
+      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${state.unitId === "cast" ? renderCast() : renderStudy()}</div><button type="button" class="play-toggle" aria-label="隐藏播放"></button></div>`
       : renderToc(false);
     document.body.classList.toggle("studying", Boolean(viewing));
     document.body.classList.toggle("zh-off", !state.showZh);

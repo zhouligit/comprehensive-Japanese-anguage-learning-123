@@ -106,7 +106,7 @@
       <span class="word-jp">${esc(word.jp)}</span>
       <span class="word-pos">${esc(word.pos || "")}</span>
       <span class="word-zh">${esc(word.zh || "")}</span>
-      <div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot">${play}</span></div>
+      <div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot col-play">${play}</span></div>
     </div>`;
   }
 
@@ -187,7 +187,7 @@
         ${rates}
       </div>
       <div class="vocab">
-        <div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span class="play-cols"></span></div>
+        <div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span class="play-cols"><span>原声</span><span class="col-play">播放</span></span></div>
         ${groups || `<p class="foot">${state.freshOnly ? "这一节没有黄底的新增词。" : "这一节没有对上的词。"}</p>`}
       </div>
       <div class="transport">
@@ -217,7 +217,7 @@
     const kept = document.querySelector(".rail")?.scrollTop ?? null;
     const held = holdDisc();
     app.innerHTML = viewing
-      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${renderStudy()}</div></div>`
+      ? `<div class="study-layout"><aside class="rail">${renderToc(true)}</aside><button type="button" class="rail-toggle" data-act="rail" aria-label="隐藏目录"></button><div class="study-main">${renderStudy()}</div><button type="button" class="play-toggle" aria-label="隐藏播放"></button></div>`
       : renderToc(false);
     document.body.classList.toggle("studying", viewing);
     const flat = units();
