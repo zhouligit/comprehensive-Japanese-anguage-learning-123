@@ -45,7 +45,7 @@ button:disabled { opacity: 0.4; }
 
 .top {
   display: grid;
-  grid-template-columns: 19.5rem minmax(16px, 1fr) max-content 12.5rem;
+  grid-template-columns: 19.5rem minmax(0, 1fr) max-content max-content 12.5rem;
   align-items: center;
   column-gap: 12px;
   max-width: 1120px;
@@ -67,12 +67,14 @@ button.brand {
 }
 .brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 19.5rem; margin-right: 0; }
 .unit-nav {
-  grid-column: 2;
+  grid-column: 3;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  justify-self: start;
+  justify-self: end;
+  align-items: center;
 }
+.unit-nav button { white-space: nowrap; flex: none; }
 
 .seal {
   display: grid;
@@ -91,7 +93,7 @@ button.brand {
 .brand p { margin: 0; color: var(--soft); font-size: 0.9rem; }
 
 .voice {
-  grid-column: 4;
+  grid-column: 5;
   width: 12.5rem;
   justify-self: end;
   display: flex;
@@ -103,7 +105,7 @@ button.brand {
 }
 .voice select { width: 8.5rem; }
 .page-nav {
-  grid-column: 3;
+  grid-column: 4;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
@@ -299,16 +301,67 @@ p.line-tr {
   text-align: right;
   color: var(--soft);
 }
-ruby.rub { ruby-position: over; }
+ruby.rub {
+  ruby-position: over;
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  vertical-align: text-bottom;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rub-base { white-space: nowrap; }
 ruby.rub rt {
+  display: block;
+  margin-bottom: 0.16em;
   font-size: 0.58em;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: 0.04em;
   color: #9a4e32;
   user-select: none;
 }
-.who { color: var(--accent); font-size: 0.72em; font-weight: 650; margin-right: 0.3em; user-select: none; }
+.pron-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 1.4rem;
+  margin: 0.3rem 0 0.85rem;
+}
+.pron-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 12px;
+}
+.pron-item.span-2 { grid-column: 1 / -1; }
+.pron-item .who { white-space: nowrap; }
+.pron-word { font-size: 1.22rem; font-weight: 650; white-space: nowrap; }
+.pron-word sup,
+.pron-read sup {
+  font-size: 0.62em;
+  margin-left: 0.12em;
+  color: var(--soft);
+  font-weight: 650;
+  user-select: none;
+}
+.pron-arrow { color: var(--soft); flex: none; }
+.pron-reads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.35rem;
+  flex: 1;
+  min-width: 0;
+  color: #9a4e32;
+  font-size: 0.98rem;
+}
+.pron-or { color: var(--soft); }
+.pron-item .play-slot { flex: none; }
+.pron-item .line-play { width: auto; min-width: 4.2rem; }
+.pron-item.reading { background: rgba(240, 168, 74, 0.18); }
+.who { color: var(--accent); font-size: 0.72em; font-weight: 650; margin-right: 0.3em; }
 .zh { margin: 0; color: var(--soft); font-size: 0.95rem; }
 body.zh-off .zh { display: none; }
 .dlg.reading { background: rgba(240, 168, 74, 0.18); border-radius: 12px; }
@@ -341,7 +394,7 @@ body.play-hidden .play-cols.play-only { display: none; }
 .word-head { color: var(--soft); font-size: 0.85rem; border-bottom: 1px solid var(--line); }
 .word-row { border-bottom: 1px solid rgba(227, 214, 196, 0.9); user-select: text; }
 .word-kana { font-size: 1.25rem; color: #9a4e32; letter-spacing: 0.03em; }
-.word-kana sup { font-size: 0.65em; margin-left: 0.15em; color: var(--soft); }
+.word-kana sup { font-size: 0.65em; margin-left: 0.15em; color: var(--soft); user-select: none; }
 .word-jp { font-size: 1.12rem; font-weight: 650; }
 .word-pos { color: var(--soft); }
 .dlg-body, .sentence, .ch, .word-row { user-select: text; }
@@ -471,6 +524,7 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
     grid-template-columns: minmax(5rem, 1.2fr) minmax(4rem, 1fr) 2.8rem minmax(4rem, 1.2fr) auto;
     gap: 6px 10px;
   }
+  .pron-grid { grid-template-columns: 1fr; }
   .play-cols { grid-template-columns: 3.6rem 3.6rem; column-gap: 6px; }
   .play-cols.play-only,
   body.play-hidden .play-cols { grid-template-columns: 3.6rem; }

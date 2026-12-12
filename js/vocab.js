@@ -196,7 +196,7 @@
         <button type="button" data-act="next" data-id="${esc(next)}" ${next ? "" : "disabled"}>下一节</button>
       </div>
     </article>
-    <p class="foot">复制一行得到假名。缩进的是这个词里拆出来的部分。黄底是书上标成新增的词。和书上不一致时以书为准。</p>`;
+    <p class="foot">选中哪些就复制哪些。缩进的是这个词里拆出来的部分。黄底是书上标成新增的词。和书上不一致时以书为准。</p>`;
   }
 
   function holdRail(scrollTop) {
@@ -337,22 +337,6 @@
     }
   }
 
-  function selectionOverlaps(selection, el) {
-    for (let i = 0; i < selection.rangeCount; i++) {
-      if (selection.getRangeAt(i).intersectsNode(el)) return true;
-    }
-    return false;
-  }
-
-  function onCopy(event) {
-    const selection = document.getSelection();
-    if (!selection || selection.isCollapsed || !selection.rangeCount || !event.clipboardData) return;
-    const rows = [...document.querySelectorAll(".word-row")].filter((el) => selectionOverlaps(selection, el));
-    if (!rows.length) return;
-    event.preventDefault();
-    event.clipboardData.setData("text/plain", rows.map((el) => el.dataset.copy || "").join("\n"));
-  }
-
   async function init() {
     loadPrefs();
     document.body.addEventListener("click", onClick);
@@ -362,7 +346,6 @@
       const button = document.getElementById("play");
       if (button) button.textContent = "朗读这一节";
     });
-    document.addEventListener("copy", onCopy);
     document.getElementById("back").addEventListener("click", showCatalog);
     document.getElementById("voice").addEventListener("change", (event) => {
       state.voiceURI = event.target.value;

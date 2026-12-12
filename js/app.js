@@ -78,14 +78,214 @@
         return html;
       }).join("");
       if (!token.r) return body;
-      return `<ruby class="rub">${body}<rt>${esc(token.r)}</rt></ruby>`;
+      return `<ruby class="rub"><span class="rub-base">${body}</span><rt>${esc(token.r)}</rt></ruby>`;
     }).join("");
+  }
+
+  function tidyTokens(tokens) {
+    const out = [];
+    for (let i = 0; i < tokens.length; i += 1) {
+      const cur = tokens[i];
+      const next = tokens[i + 1];
+      if (next && cur.t === "で" && next.t === "す" && !cur.r && !next.r) {
+        out.push({ t: "です" });
+        i += 1;
+        continue;
+      }
+      if (next && /^\d+$/.test(cur.t) && !cur.r && /^(時|分|時間|時半|時間半)$/.test(next.t) && next.r) {
+        out.push({ t: cur.t + next.t, r: next.r });
+        i += 1;
+        continue;
+      }
+      out.push(cur);
+    }
+    return out;
   }
 
   function sentenceHtml(block) {
     const tokens = block.tokens;
     if (!tokens || !tokens.length) return chars(block.ja);
-    return pieceHtml(tokens, true);
+    return pieceHtml(tidyTokens(tokens), true);
+  }
+
+  function normAcc(raw) {
+    if (!raw) return "";
+    const text = String(raw).replace(/[♪♥®▶✕]/g, "");
+    if (!text) return "";
+    if (/^[◎〇○0０OＯoｏ@＠]$/.test(text)) return "⓪";
+    const digit = { 1: "①", 2: "②", 3: "③", 4: "④", 5: "⑤", 6: "⑥", 7: "⑦", 8: "⑧", 9: "⑨" };
+    if (digit[text]) return digit[text];
+    const circled = text.match(/[⓪①②③④⑤⑥⑦⑧⑨⑩]/g) || [];
+    if (circled.length === 1 && /^[⓪①②③④⑤⑥⑦⑧⑨⑩0-9]+$/.test(text)) return circled[0];
+    if (/^[⓪①②③④⑤⑥⑦⑧⑨⑩]$/.test(text)) return text;
+    if (/^[⓪①②③④⑤⑥⑦⑧⑨⑩](?:-[⓪①②③④⑤⑥⑦⑧⑨⑩])+$/.test(text)) return text;
+    return null;
+  }
+
+  function cleanEdge(text) {
+    return String(text || "").replace(/^[♪♥®▶✕：:：·•\s]+|[♪♥®▶✕：:：·•！？!?\s]+$/g, "");
+  }
+
+  function pronParts(ja) {
+    const text = String(ja || "").trim();
+    if (!text || /[。！？→]/.test(text) || [...text].length > 36) return null;
+    const tagged = text.startsWith("疑问词：");
+    const body = tagged ? text.slice("疑问词：".length) : text;
+    const match = body.match(/^(.+?)（([ぁ-んァ-ヶー・]+)）([⓪①②③④⑤⑥⑦⑧⑨⑩◎0-9\-－]*)(?:／（([ぁ-んァ-ヶー・]+)）([⓪①②③④⑤⑥⑦⑧⑨⑩◎0-9\-－]*))?$/);
+    if (!match || !match[1] || [...match[1]].length > 16) return null;
+    const reads = [{ kana: match[2], acc: normAcc(match[3]) }];
+    if (reads[0].acc === null) return null;
+    if (match[4]) {
+      const acc = normAcc(match[5]);
+      if (acc === null) return null;
+      reads.push({ kana: match[4], acc });
+    }
+    const say = [];
+    reads.forEach((read) => {
+      const kana = read.kana.replace(/・/g, "");
+      if (!say.includes(kana)) say.push(kana);
+    });
+    return [{
+      word: (tagged ? "疑问词：" : "") + match[1],
+      wordAcc: "",
+      arrow: false,
+      reads,
+      say: say.join("、"),
+      span: tagged,
+    }];
+  }
+
+  function parseWord(text) {
+    const source = cleanEdge(text);
+    const match = source.match(/^(.*?)([⓪①②③④⑤⑥⑦⑧⑨⑩◎〇○0-9OＯoｏ@＠♪♥®▶✕]*)$/);
+    if (!match) return null;
+    const acc = normAcc(match[2]);
+    const body = cleanEdge(match[1]);
+    if (acc === null || !body || [...body].length > 12) return null;
+    if (/[。！？→（）()]/.test(body) || /[型町司河]/.test(body)) return null;
+    if (!/[\u4e00-\u9fffぁ-んァ-ヶ]/.test(body)) return null;
+    return { body, acc };
+  }
+
+  function parseReading(text) {
+    const reads = [];
+    for (const alt of String(text).split(/[／/]/)) {
+      const match = cleanEdge(alt).match(/^([ぁ-んァ-ヶー・]+(?:（[ぁ-んァ-ヶー・]+）)?)([⓪①②③④⑤⑥⑦⑧⑨⑩◎〇○0-9OＯoｏ@＠♪♥®▶✕]*)$/);
+      if (!match) return null;
+      const acc = normAcc(match[2]);
+      if (acc === null) return null;
+      if (!reads.some((read) => read.kana === match[1] && read.acc === acc)) {
+        reads.push({ kana: match[1], acc });
+      }
+    }
+    return reads.length ? reads : null;
+  }
+
+  function sayOf(reads) {
+    const spoken = [];
+    reads.forEach((read) => {
+      const kana = read.kana.replace(/・/g, "").replace(/（([^）]+)）/g, "$1");
+      if (kana && !spoken.includes(kana)) spoken.push(kana);
+    });
+    return spoken.join("、");
+  }
+
+  function drillParts(ja) {
+    let text = String(ja || "").trim();
+    if (!text.includes("→")) return null;
+    text = text.replace(/（[^）]*[\u4e00-\u9fff][^）]*）/g, "").trim();
+    text = text.replace(/[。！？!?♪♥]+$/g, "");
+    text = text.replace(/。(?=[⓪①②③④⑤⑥⑦⑧⑨⑩◎])/g, "");
+    if (!text.includes("→") || /[。！？]/.test(text)) return null;
+    const bits = text.split("→");
+    if (bits.length < 2 || bits.length > 4) return null;
+    if (bits.every((bit) => !/[\u4e00-\u9fff]/.test(bit)) && bits.length >= 3) return null;
+    const items = [];
+    let wordText = bits[0];
+    for (let i = 1; i < bits.length; i += 1) {
+      let readingText = bits[i];
+      let nextWord = "";
+      if (i < bits.length - 1) {
+        const match = bits[i].match(/^([ぁ-んァ-ヶー・（）()／/]+?)([⓪①②③④⑤⑥⑦⑧⑨⑩◎〇○0-9OＯoｏ@＠♪♥®▶✕]*)([\u4e00-\u9fff々A-Za-z].*)$/);
+        if (!match) return null;
+        readingText = match[1] + match[2];
+        nextWord = match[3];
+      }
+      const word = parseWord(wordText);
+      const reads = parseReading(readingText);
+      if (!word || !reads) return null;
+      items.push({
+        word: word.body,
+        wordAcc: word.acc,
+        arrow: true,
+        reads,
+        say: sayOf(reads),
+        span: false,
+      });
+      wordText = nextWord;
+    }
+    return items.length ? items : null;
+  }
+
+  function kanaRuns(ja) {
+    let rest = String(ja || "").trim();
+    if (!rest || /[\u4e00-\u9fff。！？→（）()]/.test(rest)) return null;
+    const reads = [];
+    while (rest) {
+      if (rest.startsWith("/") || rest.startsWith("／")) {
+        rest = rest.slice(1);
+        continue;
+      }
+      const match = rest.match(/^([ぁ-んァ-ヶー]{1,6})(?:\/([ぁ-んァ-ヶー]{1,6}))?([⓪①②③④⑤⑥⑦⑧⑨⑩])/);
+      if (!match) return null;
+      reads.push({ kana: match[1], acc: match[3] });
+      if (match[2]) reads.push({ kana: match[2], acc: match[3] });
+      rest = rest.slice(match[0].length);
+    }
+    if (reads.length < 2) return null;
+    return [{
+      word: "",
+      wordAcc: "",
+      arrow: false,
+      reads,
+      say: reads.map((read) => read.kana).join("、"),
+      span: true,
+    }];
+  }
+
+  function voiceItems(ja) {
+    return pronParts(ja) || drillParts(ja) || kanaRuns(ja);
+  }
+
+  function voiceSay(ja) {
+    const items = voiceItems(ja);
+    if (!items) return "";
+    const spoken = [];
+    items.forEach((item) => {
+      String(item.say || "").split("、").forEach((bit) => {
+        if (bit && !spoken.includes(bit)) spoken.push(bit);
+      });
+    });
+    return spoken.join("、");
+  }
+
+  function sectionAt(unit, index) {
+    let name = "";
+    for (let i = 0; i <= index; i += 1) {
+      const block = unit.blocks[i];
+      if (block.type === "title") name = block.text || "";
+    }
+    return name;
+  }
+
+  function pronItem(index, item) {
+    const wordAcc = item.wordAcc ? `<sup>${esc(item.wordAcc)}</sup>` : "";
+    const word = item.word ? `<span class="pron-word">${esc(item.word)}${wordAcc}</span>` : "";
+    const arrow = item.arrow ? `<span class="pron-arrow">→</span>` : "";
+    const reads = item.reads.map((read) => `<span class="pron-read">${esc(read.kana)}${read.acc ? `<sup>${esc(read.acc)}</sup>` : ""}</span>`).join('<span class="pron-or">/</span>');
+    const play = `<span class="play-slot col-play"><button type="button" class="line-play" data-act="line" data-i="${index}" data-say="${esc(item.say)}" aria-label="读这一条">播放</button></span>`;
+    const label = item.label ? `<span class="who">${esc(item.label)}：</span>` : "";
+    return `<div class="pron-item${item.span ? " span-2" : ""}">${label}${word}${arrow}<span class="pron-reads">${reads}</span>${play}</div>`;
   }
 
   function lastId() {
@@ -232,7 +432,26 @@
     const index = flat.findIndex((row) => row.unit.id === unit.id);
     const prev = index > 0 ? flat[index - 1].unit.id : "";
     const next = index < flat.length - 1 ? flat[index + 1].unit.id : "";
-    const blocks = unit.blocks.map((block, i) => {
+    const blocks = [];
+    for (let i = 0; i < unit.blocks.length; i += 1) {
+      const block = unit.blocks[i];
+      if (block.type === "line" && sectionAt(unit, i).includes("语音") && voiceItems(block.ja)) {
+        const cells = [];
+        while (i < unit.blocks.length && unit.blocks[i].type === "line") {
+          const items = voiceItems(unit.blocks[i].ja);
+          if (!items) break;
+          const speaker = unit.blocks[i].speaker || "";
+          items.forEach((item, nth) => cells.push(pronItem(i, nth === 0 && speaker ? { ...item, label: speaker } : item)));
+          i += 1;
+        }
+        i -= 1;
+        blocks.push(`<div class="pron-grid">${cells.join("")}</div>`);
+        continue;
+      }
+      blocks.push(blockHtml(unit, block, i));
+    }
+    const sheet = blocks.join("");
+    function blockHtml(unit, block, i) {
       if (block.type === "chart") {
         const chart = chartHtml(block);
         const clip = clipAt(state.clips, "book", unit.id, i);
@@ -257,9 +476,9 @@
       const orig = clip
         ? origButton(clip, "听这一句原声")
         : "";
-      const play = `<button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(speakable(block.ja))}" aria-label="读这一句">播放</button>`;
+      const play = `<button type="button" class="line-play" data-act="line" data-i="${i}" data-say="${esc(lineSay(block))}" aria-label="读这一句">播放</button>`;
       const slots = `<div class="play-cols"><span class="play-slot">${orig}</span><span class="play-slot col-play">${play}</span></div>`;
-      return `<div class="dlg" data-copy="${esc(block.ja)}">
+      return `<div class="dlg">
         <div class="dlg-line">
           <div class="dlg-body">
             ${tr ? `<div class="sentence-row">${sentence}${tr}</div>` : sentence}
@@ -268,10 +487,10 @@
           ${slots}
         </div>
       </div>`;
-    }).join("");
+    }
     const words = unit.words.map((word) => {
       const accent = word.accent ? `<sup>${esc(word.accent)}</sup>` : "";
-      return `<div class="word-row" data-copy="${esc(word.reading)}">
+      return `<div class="word-row">
         <span class="word-kana">${esc(word.reading)}${accent}</span>
         <span class="word-jp">${esc(word.jp)}</span>
         <span class="word-pos">${esc(word.pos || "")}</span>
@@ -289,7 +508,7 @@
       <h2 class="study-title">${esc(unit.title || "单元" + unit.no)}</h2>
       ${discMarkup("book", unit.id)}
       ${preface(lesson, unit)}
-      <div class="sheet">${blocks || `<p class="foot">这一节没有认出正文。</p>`}</div>
+      <div class="sheet">${sheet || `<p class="foot">这一节没有认出正文。</p>`}</div>
       <div class="transport">
         <button type="button" id="play" data-act="play">播放</button>
         ${rates}
@@ -302,7 +521,7 @@
       </div>
     </article>
     ${words ? `<div class="vocab"><h2>本课生词</h2><div class="word-head"><span>假名</span><span>单词</span><span>词性</span><span>解释</span><span class="play-cols play-only"><span class="col-play">播放</span></span></div><div class="word-list">${words}</div></div>` : ""}
-    <p class="foot">复制生词得到这一行的假名。复制对话得到这一行的日语句子，不含前面的人名。文字从扫描版识别，和书上不一致时以书为准。</p>`;
+    <p class="foot">选中哪些就复制哪些。文字从扫描版识别，和书上不一致时以书为准。</p>`;
   }
 
   function renderCast() {
@@ -400,26 +619,46 @@
     return block && block.type === "line" ? block.ja : "";
   }
 
-  // 例词行是「高い（たかい）②」：只读括号里的假名一次，声调圈里的数字不读。
+  // 有假名标注的句子按假名读，避免「鈴木真一」这类汉字名被语音引擎念错。
+  function lineSay(block) {
+    const tokens = block && block.tokens;
+    if (tokens && tokens.length) {
+      const spoken = tokens.map((token) => token.r || token.t || "").join("");
+      if (spoken.trim()) return spoken;
+    }
+    return speakable(block && block.ja);
+  }
+
+  // 例词行是「高い（たかい）②」或「月曜日（げつようび）③」：只读括号里的假名，声调不读。
   function speakable(ja) {
     if (!ja || /[。！？]/.test(ja)) return ja;
-    const glosses = [...ja.matchAll(/[（(]([ぁ-んァ-ヶー]+)[）)]/g)].map((match) => match[1]);
-    const rest = [...ja
-      .replace(/[（(][ぁ-んァ-ヶー]+[）)]/g, "")
-      .replace(/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎0-9]/g, "")
-      .replace(/[（）()\s]/g, "")];
-    if (glosses.length && rest.length <= 8) return glosses.join("、");
-    if (/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎]/.test(ja) && [...ja].length <= 16 && !/[、，/／]/.test(ja)) {
-      return ja.replace(/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎]/g, "").trim();
+    const text = String(ja).replace(/^疑问词：/, "");
+    const glosses = [...text.matchAll(/[（(]([ぁ-んァ-ヶー・]+)[）)]/g)].map((match) => match[1].replace(/・/g, ""));
+    if (glosses.length) {
+      const rest = [...text
+        .replace(/[（(][ぁ-んァ-ヶー・]+[）)]/g, "")
+        .replace(/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎0-9\-－−–—/／\s]/g, "")];
+      if (rest.length <= 12) {
+        // 同一词两种读法只读第一个，避免「じゅうよじ、じゅうよじ」
+        const unique = [...new Set(glosses)];
+        return unique.join("、");
+      }
+    }
+    // 「月曜日げつようび③」这种没括号的：汉字后面整段假名只读一次。
+    const glued = text.match(/^[\d０-９一二三四五六七八九十百]*[\u4e00-\u9fff々]*([ぁ-んー・]+)[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎®0-9\-－−–—]*$/);
+    if (glued) return glued[1].replace(/・/g, "");
+    if (/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎]/.test(text) && [...text].length <= 16 && !/[、，/／]/.test(text)) {
+      return text.replace(/[⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳◎]/g, "").trim();
     }
     return ja;
   }
 
-  function paint(index) {
-    document.querySelectorAll(".dlg").forEach((el) => el.classList.remove("reading"));
+  function paint(index, button) {
+    document.querySelectorAll(".dlg, .pron-item").forEach((el) => el.classList.remove("reading"));
     document.querySelectorAll(".ch").forEach((el) => el.classList.remove("on"));
-    const line = document.querySelector(`.line-play[data-i="${index}"]`);
-    if (line) line.closest(".dlg").classList.add("reading");
+    const line = button || document.querySelector(`.line-play[data-act="line"][data-i="${index}"]`);
+    const row = line && line.closest(".dlg, .pron-item");
+    if (row) row.classList.add("reading");
   }
 
   function paintChar(index, at) {
@@ -431,14 +670,16 @@
     });
   }
 
-  function speakLine(index, done) {
-    const shown = lineText(index);
-    const text = speakable(shown);
+  function speakLine(index, done, say, button) {
+    const item = current();
+    const block = item && item.unit.blocks[index];
+    const shown = block && block.type === "line" ? block.ja : "";
+    const text = say || (block && lineSay(block)) || voiceSay(shown) || speakable(shown);
     if (!text) {
       done?.();
       return;
     }
-    paint(index);
+    paint(index, button);
     player.speak(text, {
       onIndex: text === shown ? (at) => paintChar(index, at) : null,
       onError: (message) => notice(message),
@@ -460,7 +701,7 @@
       if (index == null) {
         state.playing = false;
         if (button) button.textContent = "播放";
-        document.querySelectorAll(".dlg.reading").forEach((el) => el.classList.remove("reading"));
+        document.querySelectorAll(".dlg.reading, .pron-item.reading").forEach((el) => el.classList.remove("reading"));
         return;
       }
       speakLine(index, next);
@@ -477,7 +718,7 @@
     player.stop();
     const button = document.getElementById("play");
     if (button) button.textContent = "播放";
-    document.querySelectorAll(".dlg.reading, .ch.on").forEach((el) => el.classList.remove("reading", "on"));
+    document.querySelectorAll(".dlg.reading, .pron-item.reading, .ch.on").forEach((el) => el.classList.remove("reading", "on"));
   }
 
   function onClick(event) {
@@ -512,15 +753,16 @@
     if (act === "line") {
       pauseDisc();
       const index = Number(button.dataset.i);
-      if (state.solo === index) halt();
+      const key = `${index}\n${button.dataset.say || ""}`;
+      if (state.solo === key) halt();
       else {
         halt();
-        state.solo = index;
+        state.solo = key;
         state.playing = true;
         speakLine(index, () => {
           state.playing = false;
           state.solo = null;
-        });
+        }, button.dataset.say, button);
       }
     }
     if (act === "word") {
@@ -528,22 +770,6 @@
       halt();
       player.speak(button.dataset.say, { onError: (message) => notice(message) });
     }
-  }
-
-  function selectionOverlaps(selection, el) {
-    for (let i = 0; i < selection.rangeCount; i++) {
-      if (selection.getRangeAt(i).intersectsNode(el)) return true;
-    }
-    return false;
-  }
-
-  function onCopy(event) {
-    const selection = document.getSelection();
-    if (!selection || selection.isCollapsed || !selection.rangeCount || !event.clipboardData) return;
-    const rows = [...document.querySelectorAll(".word-row, .dlg")].filter((el) => selectionOverlaps(selection, el));
-    if (!rows.length) return;
-    event.preventDefault();
-    event.clipboardData.setData("text/plain", rows.map((el) => el.dataset.copy || "").join("\n"));
   }
 
   function onKey(event) {
@@ -561,7 +787,6 @@
     loadPrefs();
     document.body.addEventListener("click", onClick);
     document.addEventListener("disc-play", () => halt());
-    document.addEventListener("copy", onCopy);
     document.addEventListener("keydown", onKey);
     document.getElementById("back").addEventListener("click", showCatalog);
     document.getElementById("voice").addEventListener("change", (event) => {

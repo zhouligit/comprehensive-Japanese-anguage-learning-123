@@ -81,9 +81,11 @@
           if (event.charIndex > 0) hooks.onIndex?.(event.charIndex);
         };
         utter.onend = () => finish();
+        const utteredAt = root.performance ? root.performance.now() : Date.now();
         utter.onerror = (event) => {
           const reason = event.error || "";
-          if (SILENT.has(reason) && !heard && tries < 6 && gen === generation) {
+          const elapsed = (root.performance ? root.performance.now() : Date.now()) - utteredAt;
+          if (SILENT.has(reason) && !heard && elapsed < 150 && tries < 6 && gen === generation) {
             tries += 1;
             root.setTimeout(kick, 50);
             return;
