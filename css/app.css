@@ -57,7 +57,7 @@ button.brand {
   align-items: center;
   gap: 12px;
   grid-column: 1;
-  width: 19.5rem;
+  width: 12rem;
   margin-right: 0;
   border: none;
   padding: 0;
@@ -65,7 +65,7 @@ button.brand {
   border-radius: 0;
   text-align: left;
 }
-.brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 19.5rem; margin-right: 0; }
+.brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 12rem; margin-right: 0; }
 .unit-nav {
   grid-column: 3;
   display: flex;
@@ -76,20 +76,7 @@ button.brand {
 }
 .unit-nav button { white-space: nowrap; flex: none; }
 
-.seal {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid var(--accent);
-  color: var(--accent);
-  border-radius: 0.35rem;
-  transform: rotate(-8deg);
-  font-family: "Hiragino Mincho ProN", "Songti SC", serif;
-  font-size: 1.35rem;
-}
-
-.brand h1 { margin: 0; font-size: 1.45rem; font-weight: 600; }
+.brand h1 { margin: 0; font-size: calc(1.45rem / 3); font-weight: 600; }
 .brand p { margin: 0; color: var(--soft); font-size: 0.9rem; }
 
 .voice {
