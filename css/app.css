@@ -45,7 +45,7 @@ button:disabled { opacity: 0.4; }
 
 .top {
   display: grid;
-  grid-template-columns: 19.5rem minmax(0, 1fr) max-content max-content 12.5rem;
+  grid-template-columns: auto auto minmax(0, 1fr) max-content max-content;
   align-items: center;
   column-gap: 12px;
   max-width: 1120px;
@@ -66,8 +66,17 @@ button.brand {
   text-align: left;
 }
 .brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 12rem; margin-right: 0; }
+.here-unit {
+  grid-column: 2;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.here-unit[hidden] { display: none; }
 .unit-nav {
-  grid-column: 3;
+  grid-column: 4;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
@@ -79,20 +88,8 @@ button.brand {
 .brand h1 { margin: 0; font-size: calc(1.45rem / 3); font-weight: 600; }
 .brand p { margin: 0; color: var(--soft); font-size: 0.9rem; }
 
-.voice {
-  grid-column: 5;
-  width: 12.5rem;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  color: var(--soft);
-  font-size: 0.9rem;
-}
-.voice select { width: 8.5rem; }
 .page-nav {
-  grid-column: 4;
+  grid-column: 5;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
@@ -493,7 +490,7 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
 
 @media (max-width: 840px) {
   .top { display: flex; flex-wrap: wrap; }
-  button.brand, .brand, .unit-nav, .page-nav, .voice { width: auto; grid-column: auto; }
+  button.brand, .brand, .here-unit, .unit-nav, .page-nav { width: auto; grid-column: auto; }
   .nav-link { width: auto; padding: 0.45rem 0.9rem; }
   body.studying { height: auto; overflow: auto; display: block; }
   body.studying .study-layout { height: auto; grid-template-columns: 1fr; }

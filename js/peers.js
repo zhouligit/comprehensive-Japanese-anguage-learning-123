@@ -45,6 +45,14 @@ function syncUnitNav(prev, next) {
   }
 }
 
+function syncHereUnit(text) {
+  const el = document.getElementById("here-unit");
+  if (!el) return;
+  const label = text || "";
+  el.hidden = !label;
+  el.textContent = label;
+}
+
 try {
   if (sessionStorage.getItem("sogo-rail-hidden") === "1") document.body.classList.add("rail-hidden");
   if (sessionStorage.getItem("sogo-play-hidden") === "1") document.body.classList.add("play-hidden");

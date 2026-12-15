@@ -47,6 +47,18 @@
     return units().find((item) => item.unit.id === state.unitId) || null;
   }
 
+  function hereUnitLabel() {
+    if (state.unitId === "cast") return "出场人名";
+    const item = current();
+    if (!item) return "";
+    const { lesson, unit } = item;
+    if (lesson.id === "cast") return `第${unit.no}课`;
+    if (unit.no > 0) return `第${lesson.id}课-${unit.no}单元`;
+    if (unit.no < 0 || /goal$/.test(unit.id)) return `第${lesson.id}课-学习目标`;
+    return `第${lesson.id}课`;
+  }
+
+
   function notice(text) {
     const el = document.getElementById("notice");
     el.hidden = !text;
@@ -54,14 +66,11 @@
   }
 
   function fillVoices() {
-    const select = document.getElementById("voice");
     const list = player.voices();
-    const hint = document.getElementById("voicehint");
-    hint.hidden = list.length > 0;
     const previous = state.voiceURI;
-    select.innerHTML = list.map((voice) => `<option value="${esc(voice.voiceURI)}">${esc(voice.name)}</option>`).join("");
-    if (previous && list.some((voice) => voice.voiceURI === previous)) select.value = previous;
-    state.voiceURI = select.value || "";
+    if (previous && list.some((voice) => voice.voiceURI === previous)) return;
+    state.voiceURI = list[0] ? list[0].voiceURI : "";
+    savePrefs();
   }
 
   function chars(text) {
@@ -585,6 +594,7 @@
     const flat = units();
     const at = flat.findIndex((row) => row.unit.id === state.unitId);
     syncUnitNav(at > 0 ? flat[at - 1].unit.id : "", at >= 0 && at < flat.length - 1 ? flat[at + 1].unit.id : "");
+    syncHereUnit(hereUnitLabel());
     syncPeers();
     holdRail(kept);
     bindFind();
@@ -789,10 +799,6 @@
     document.addEventListener("disc-play", () => halt());
     document.addEventListener("keydown", onKey);
     document.getElementById("back").addEventListener("click", showCatalog);
-    document.getElementById("voice").addEventListener("change", (event) => {
-      state.voiceURI = event.target.value;
-      savePrefs();
-    });
     window.addEventListener("popstate", () => {
       const id = location.hash.replace("#", "");
       state.unitId = knownId(id) ? id : "";
