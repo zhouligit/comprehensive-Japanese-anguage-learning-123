@@ -44,10 +44,10 @@ button.on, button[aria-pressed="true"] {
 button:disabled { opacity: 0.4; }
 
 .top {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) max-content max-content;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  column-gap: 12px;
+  gap: 8px 10px;
   max-width: 1120px;
   margin: 0 auto 22px;
 }
@@ -56,19 +56,19 @@ button.brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  grid-column: 1;
-  width: 12rem;
-  margin-right: 0;
+  width: auto;
+  margin-right: 6px;
   border: none;
   padding: 0;
   background: none;
   border-radius: 0;
   text-align: left;
+  flex: none;
 }
-.brand { display: flex; align-items: center; gap: 12px; grid-column: 1; width: 12rem; margin-right: 0; }
+.brand { display: flex; align-items: center; gap: 12px; width: auto; margin-right: 6px; flex: none; }
 .here-unit {
-  grid-column: 2;
-  margin: 0;
+  order: 4;
+  margin: 0 0 0 4px;
   color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
@@ -76,11 +76,10 @@ button.brand {
 }
 .here-unit[hidden] { display: none; }
 .unit-nav {
-  grid-column: 4;
+  order: 2;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
-  justify-self: end;
   align-items: center;
 }
 .unit-nav button { white-space: nowrap; flex: none; }
@@ -89,7 +88,7 @@ button.brand {
 .brand p { margin: 0; color: var(--soft); font-size: 0.9rem; }
 
 .page-nav {
-  grid-column: 5;
+  order: 3;
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
@@ -490,7 +489,7 @@ body.studying .rail .sec { justify-content: space-between; text-align: left; bor
 
 @media (max-width: 840px) {
   .top { display: flex; flex-wrap: wrap; }
-  button.brand, .brand, .here-unit, .unit-nav, .page-nav { width: auto; grid-column: auto; }
+  button.brand, .brand, .here-unit, .unit-nav, .page-nav { width: auto; }
   .nav-link { width: auto; padding: 0.45rem 0.9rem; }
   body.studying { height: auto; overflow: auto; display: block; }
   body.studying .study-layout { height: auto; grid-template-columns: 1fr; }
