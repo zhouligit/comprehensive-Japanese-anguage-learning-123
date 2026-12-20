@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" class="plain">
+<html lang="zh-Hans" class="plain" data-page="vocab">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>综合日语 · 单词分册</title>
   <link rel="icon" href="favicon-vocab.png?v=1" type="image/png" sizes="128x128">
   <link rel="icon" href="favicon-vocab.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="css/app.css?v=30">
+  <link rel="stylesheet" href="css/app.css?v=36">
   <link rel="stylesheet" href="css/vocab.css?v=1">
+  <script src="js/boot.js?v=1"></script>
 </head>
 <body>
+  <script>SogoBoot.paintBody()</script>
   <header class="top">
     <button type="button" class="brand" data-act="back" aria-label="回到单词目录">
       <div>
-        <h1>单词分册</h1>
-        <p>综合日语 · 第一册 · 第三版</p>
+        <p>第一册</p>
       </div>
     </button>
     <p class="here-unit" id="here-unit" hidden aria-live="polite"></p>
@@ -30,11 +31,12 @@
       <a class="nav-link" data-peer="index.html" href="index.html">原来的课文</a>
     </nav>
   </header>
+  <script>SogoBoot.paintHeader()</script>
   <p id="notice" class="notice" hidden></p>
   <div id="app"></div>
-  <script src="js/peers.js?v=5"></script>
+  <script src="js/peers.js?v=6"></script>
   <script src="js/disc.js?v=3"></script>
   <script src="js/player.js?v=2"></script>
-  <script src="js/vocab.js?v=17"></script>
+  <script src="js/vocab.js?v=20"></script>
 </body>
 </html>

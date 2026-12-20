@@ -215,6 +215,7 @@
     });
     const res = await fetch("/api/vocab");
     if (!res.ok) {
+      SogoBoot.fail();
       document.getElementById("app").innerHTML = `<p class="foot">单词分册还没准备好。</p>`;
       return;
     }

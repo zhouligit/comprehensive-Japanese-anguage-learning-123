@@ -32,7 +32,9 @@ function syncPlayToggle() {
 function syncUnitNav(prev, next) {
   const nav = document.getElementById("unit-nav");
   if (!nav) return;
-  nav.hidden = !document.body.classList.contains("studying");
+  const studying = document.body.classList.contains("studying");
+  document.documentElement.classList.toggle("boot-study", studying);
+  nav.hidden = !studying;
   const prevBtn = document.getElementById("prev");
   const nextBtn = document.getElementById("next");
   if (prevBtn) {
@@ -43,6 +45,15 @@ function syncUnitNav(prev, next) {
     nextBtn.disabled = !next;
     nextBtn.dataset.id = next || "";
   }
+  try {
+    sessionStorage.setItem("sogo-unit-nav", JSON.stringify({
+      id: (location.hash || "").replace(/^#/, ""),
+      prev: Boolean(prev),
+      next: Boolean(next),
+    }));
+  } catch (error) {
+    /* 记不住前后页状态时，下一页再按数据纠正 */
+  }
 }
 
 function syncHereUnit(text) {
@@ -51,6 +62,12 @@ function syncHereUnit(text) {
   const label = text || "";
   el.hidden = !label;
   el.textContent = label;
+  try {
+    const id = (location.hash || "").replace(/^#/, "");
+    if (label) sessionStorage.setItem("sogo-here", JSON.stringify({ id, label }));
+  } catch (error) {
+    /* 记不住单元名时，下一页用课次推算 */
+  }
 }
 
 try {

@@ -811,6 +811,7 @@
     fillVoices();
     const res = await fetch("/api/course");
     if (!res.ok) {
+      SogoBoot.fail();
       document.getElementById("app").innerHTML = `<p class="foot">课文还没准备好。在这个目录运行识别之后再刷新。</p>`;
       return;
     }

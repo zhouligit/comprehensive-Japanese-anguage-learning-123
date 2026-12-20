@@ -5349,7 +5349,8 @@
      "page": 23,
      "pages": [
       23,
-      24
+      24,
+      25
      ],
      "groups": [
       {
@@ -5632,7 +5633,7 @@
         },
         {
          "jp": "使う",
-         "reading": "つから",
+         "reading": "つかう",
          "accent": "0",
          "pos": "他I",
          "zh": "使用；用",
@@ -5785,20 +5786,9 @@
          "page": 24
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "5-2",
-     "no": 2,
-     "page": 25,
-     "pages": [
-      25,
-      26
-     ],
-     "groups": [
+      },
       {
-       "name": "新出单词",
+       "name": "练习用单词",
        "words": [
         {
          "jp": "食べる",
@@ -5867,11 +5857,22 @@
          "page": 25
         },
         {
+         "jp": "パン",
+         "reading": "ぱん",
+         "accent": "1",
+         "pos": "名",
+         "zh": "面包",
+         "sub": false,
+         "fresh": false,
+         "ink": false,
+         "page": 25
+        },
+        {
          "jp": "店",
          "reading": "みせ",
          "accent": "2",
          "pos": "名",
-         "zh": "面包商店",
+         "zh": "商店",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -5975,13 +5976,41 @@
          "fresh": false,
          "ink": false,
          "page": 25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "5-2",
+     "no": 2,
+     "page": 25,
+     "pages": [
+      25,
+      26,
+      27
+     ],
+     "groups": [
+      {
+       "name": "新出单词",
+       "words": [
+        {
+         "jp": "カフェ",
+         "reading": "かふぇ",
+         "accent": "1",
+         "pos": "名",
+         "zh": "咖啡店（也作カフェー）",
+         "sub": false,
+         "fresh": false,
+         "ink": false,
+         "page": 25
         },
         {
          "jp": "わぁ",
          "reading": "わぁ",
          "accent": "",
          "pos": "感",
-         "zh": "咖啡店（也作为工一）（表示惊讶）生",
+         "zh": "（表示惊讶）哇",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -6206,7 +6235,18 @@
          "reading": "かえる",
          "accent": "1",
          "pos": "自Ⅰ",
-         "zh": "回；归家；内，内部",
+         "zh": "回；归",
+         "sub": false,
+         "fresh": false,
+         "ink": false,
+         "page": 26
+        },
+        {
+         "jp": "うち",
+         "reading": "うち",
+         "accent": "0",
+         "pos": "名",
+         "zh": "家；内，内部",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -6233,24 +6273,7 @@
          "fresh": false,
          "ink": false,
          "page": 26
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "5-3",
-     "no": 3,
-     "page": 27,
-     "pages": [
-      27,
-      28,
-      29
-     ],
-     "groups": [
-      {
-       "name": "练习用单词",
-       "words": [
+        },
         {
          "jp": "お土産",
          "reading": "おみやげ",
@@ -6278,14 +6301,26 @@
          "reading": "てれび",
          "accent": "1",
          "pos": "名",
-         "zh": "（「」（television）的省略说法）电视；电视机",
+         "zh": "（「テレビジョン」（television）的省略说法）电视；电视机",
          "sub": false,
          "fresh": false,
          "ink": false,
          "page": 27
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "id": "5-3",
+     "no": 3,
+     "page": 27,
+     "pages": [
+      27,
+      28,
+      29
+     ],
+     "groups": [
       {
        "name": "新出单词",
        "words": [
