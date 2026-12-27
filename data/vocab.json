@@ -8554,22 +8554,22 @@
          "page": 35
         },
         {
-         "jp": "一緒",
-         "reading": "いっしょ",
-         "accent": "0",
-         "pos": "名",
-         "zh": "一起；一样",
+         "jp": "アルバイト",
+         "reading": "あるばいと",
+         "accent": "3",
+         "pos": "名・自Ⅲ",
+         "zh": "打工；勤工助学",
          "sub": false,
          "fresh": false,
          "ink": false,
          "page": 36
         },
         {
-         "jp": "アルバイト",
-         "reading": "あるばいと",
-         "accent": "3",
-         "pos": "名・自Ⅲ",
-         "zh": "打工；勤工助学",
+         "jp": "一緒",
+         "reading": "いっしょ",
+         "accent": "0",
+         "pos": "名",
+         "zh": "一起；一样",
          "sub": false,
          "fresh": false,
          "ink": false,
@@ -8849,12 +8849,7 @@
          "fresh": false,
          "ink": false,
          "page": 36
-        }
-       ]
-      },
-      {
-       "name": "练习用单词",
-       "words": [
+        },
         {
          "jp": "へ",
          "reading": "へ",
@@ -8865,7 +8860,12 @@
          "fresh": false,
          "ink": false,
          "page": 37
-        },
+        }
+       ]
+      },
+      {
+       "name": "练习用单词",
+       "words": [
         {
          "jp": "待つ",
          "reading": "まつ",
