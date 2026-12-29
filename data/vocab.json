@@ -3916,7 +3916,8 @@
      "page": 17,
      "pages": [
       17,
-      18
+      18,
+      19
      ],
      "groups": [
       {
@@ -4152,7 +4153,12 @@
          "fresh": false,
          "ink": false,
          "page": 17
-        },
+        }
+       ]
+      },
+      {
+       "name": "练习用单词",
+       "words": [
         {
          "jp": "教室",
          "reading": "きょうしつ",
@@ -4449,23 +4455,7 @@
          "fresh": false,
          "ink": false,
          "page": 18
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "4-2",
-     "no": 2,
-     "page": 19,
-     "pages": [
-      19,
-      20
-     ],
-     "groups": [
-      {
-       "name": "新出单词",
-       "words": [
+        },
         {
          "jp": "少ない",
          "reading": "すくない",
@@ -4580,7 +4570,7 @@
          "jp": "不便",
          "reading": "ふべん",
          "accent": "1",
-         "pos": "名・形I",
+         "pos": "名・形II",
          "zh": "不方便（的）",
          "sub": false,
          "fresh": false,
@@ -4608,7 +4598,23 @@
          "fresh": false,
          "ink": false,
          "page": 19
-        },
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "no": 2,
+     "page": 19,
+     "pages": [
+      19,
+      20
+     ],
+     "groups": [
+      {
+       "name": "新出单词",
+       "words": [
         {
          "jp": "相互学習",
          "reading": "そうごがくしゅう",
